@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0xDrop — Cybersecurity Internship & Entry-Level Radar</title>
+  <style>
+    :root {
+      --bg: #0a0f14; --surface: #111821; --surface-2: #16202c; --border: #223042;
+      --text: #e6edf5; --muted: #8ea0b5; --accent: #10b981; --accent-soft: rgba(16,185,129,.14);
+      --cyan: #22d3ee; --cyan-soft: rgba(34,211,238,.14); --amber: #f59e0b; --amber-soft: rgba(245,158,11,.14);
+      --red: #ef4444; --red-soft: rgba(239,68,68,.14); --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 18px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { font-family: var(--mono); font-weight: 800; font-size: 1.25rem; padding: 8px 12px; border-radius: 10px; background: linear-gradient(135deg,#064e3b,#0e7490); color: #ecfdf5; }
+    .brand h1 { margin: 0; font-size: 1.2rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .sync-box { font-family: var(--mono); font-size: 0.8rem; background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 2px; text-align: right; }
+    .sync-box .live { color: var(--accent); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 10px; margin: 18px 0; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+    .stat .val { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn, .pill, select, input[type="search"], button.btn { font-family: inherit; font-size: 0.84rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 7px 14px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #a7f3d0; font-weight: 600; }
+    .pill.active { background: var(--cyan-soft); border-color: var(--cyan); color: #cffafe; }
+    button.btn:hover, .tab-btn:hover, .pill:hover { border-color: var(--muted); }
+    .controls { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .control-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"] { flex: 1 1 240px; border-radius: 10px; cursor: text; padding: 8px 12px; }
+    select { border-radius: 10px; padding: 8px 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(340px,1fr)); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .card:hover { border-color: #35506d; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+    .company { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { font-family: var(--mono); font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; border: 1px solid transparent; }
+    .b-green { background: var(--accent-soft); color: #6ee7b7; border-color: rgba(16,185,129,.3); }
+    .b-cyan { background: var(--cyan-soft); color: #67e8f9; border-color: rgba(34,211,238,.3); }
+    .b-amber { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245,158,11,.3); }
+    .b-red { background: var(--red-soft); color: #fca5a5; border-color: rgba(239,68,68,.3); }
+    .b-muted { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+    .snippet { font-size: 0.83rem; color: #b7c6d8; margin: 0; }
+    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-actions { display: flex; gap: 8px; align-items: center; }
+    .apply-btn { background: var(--accent); color: #052e16; font-weight: 700; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; }
+    .apply-btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .note-input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 6px 9px; font-size: 0.8rem; font-family: inherit; }
+    .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 36px 20px; text-align: center; color: var(--muted); }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .log-box { font-family: var(--mono); font-size: 0.78rem; background: #070b0f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; max-height: 220px; overflow-y: auto; white-space: pre-wrap; color: #a7f3d0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-family: var(--mono); font-size: 0.74rem; }
+    .table-wrap { overflow-x: auto; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">0xDrop</div>
+        <div>
+          <h1>Cybersecurity Internship &amp; Entry-Level Radar</h1>
+          <p>Zero-server · Open-world ATS discovery · Official career feeds only</p>
+        </div>
+      </div>
+      <div class="sync-box">
+        <span class="live" id="ist-clock">IST --:--:--</span>
+        <span id="last-sync">Last sync: not yet run</span>
+        <span id="next-drop" style="color:var(--muted)">Next drop: calculating…</span>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat"><div class="val" id="s-total">0</div><div class="lbl">Live Drops</div></div>
+      <div class="stat"><div class="val" id="s-intern">0</div><div class="lbl">Internships</div></div>
+      <div class="stat"><div class="val" id="s-entry">0</div><div class="lbl">Entry-Level</div></div>
+      <div class="stat"><div class="val" id="s-india">0</div><div class="lbl">India / Global Remote</div></div>
+      <div class="stat"><div class="val" id="s-feeds">0</div><div class="lbl">Reachable ATS Feeds</div></div>
+      <div class="stat"><div class="val" id="s-disc">+0</div><div class="lbl">Newly Discovered</div></div>
+    </section>
+
+    <div class="tabs">
+      <div class="tab-group">
+        <button class="tab-btn active" data-view="drops">Live Drops</button>
+        <button class="tab-btn" data-view="tracked" id="tab-tracked">Tracked (0)</button>
+        <button class="tab-btn" data-view="engine">Discovery Engine</button>
+      </div>
+      <div class="tab-group">
+        <button class="btn" id="btn-export">Export State</button>
+        <button class="btn" id="btn-import">Import State</button>
+        <input type="file" id="import-file" accept=".json" class="hidden" />
+      </div>
+    </div>
+
+    <section class="controls" id="controls-bar">
+      <div class="control-row">
+        <input type="search" id="q-search" placeholder="Search role, company, track, city…" />
+        <select id="f-level">
+          <option value="ALL">All levels</option>
+          <option value="Internship">Internship</option>
+          <option value="Entry-Level">Entry-Level</option>
+        </select>
+        <select id="f-elig">
+          <option value="ALL">All regions</option>
+          <option value="INDIA_POOL">India + Global Remote</option>
+          <option value="India Remote">India Remote</option>
+          <option value="India">India</option>
+          <option value="Global Remote">Global Remote</option>
+          <option value="Global">Global</option>
+        </select>
+        <select id="f-platform"><option value="ALL">All ATS</option></select>
+        <select id="f-status" class="hidden">
+          <option value="ANY">Any tracked status</option>
+          <option value="saved">Saved</option>
+          <option value="applied">Applied</option>
+          <option value="assessment">Assessment</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+          <option value="dismissed">Dismissed</option>
+        </select>
+      </div>
+      <div class="control-row" id="track-pills"></div>
+    </section>
+
+    <main id="view-drops"></main>
+
+    <section id="view-engine" class="hidden">
+      <div class="panel">
+        <h3 style="margin-top:0">Latest Discovery Log</h3>
+        <div class="log-box" id="discovery-log">No sync runs logged yet. Run `python3 fetch_jobs.py` or trigger GitHub Actions.</div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+          <h3 style="margin:0">ATS Registry Health</h3>
+          <input type="search" id="q-health" placeholder="Filter companies or platforms…" style="max-width:280px" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>COMPANY</th><th>PLATFORM</th><th>ORIGIN</th><th>STATUS</th><th>ROLES</th><th>FAILS</th><th>NOTE</th></tr>
+            </thead>
+            <tbody id="health-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STATE_KEY = '0xdrop_state_v1';
+    const TRACKS = ['All','AppSec','SOC / Blue Team','Red Team / Pentest','Cloud Security','DFIR / Threat Intel','GRC','IAM / Product Sec','Network Security','General Security'];
+    const STATUS_OPTIONS = [['','Track…'],['saved','Saved'],['applied','Applied'],['assessment','Assessment'],['interview','Interview'],['offer','Offer'],['rejected','Rejected'],['dismissed','Dismissed']];
+
+    let data = { stats: {}, discovery_log: [], feed_health: [], jobs: [] };
+    let view = 'drops';
+    let selectedTrack = 'All';
+    let localState = (() => { try { return JSON.parse(localStorage.getItem(STATE_KEY)) || { items: {} }; } catch { return { items: {} }; } })();
+
+    const saveState = () => { localStorage.setItem(STATE_KEY, JSON.stringify(localState)); updateTrackedCount(); };
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+    const safeUrl = u => { try { const p = new URL(u); return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '#'; } catch { return '#'; } };
+
+    function daysAgo(iso) {
+      if (!iso) return 'Date N/A';
+      const ms = Date.now() - Date.parse(iso);
+      if (Number.isNaN(ms)) return 'Date N/A';
+      const d = Math.floor(ms / 86400000);
+      return d <= 0 ? 'Today' : (d === 1 ? '1d ago' : `${d}d ago`);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('ist-clock').textContent = 'IST ' + new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(now);
+      const targets = [
+        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 2, 47, 0),
+        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 14, 47, 0),
+        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 2, 47, 0),
+      ];
+      const diffMin = Math.max(0, Math.floor((targets.find(t => t > now.getTime()) - now.getTime()) / 60000));
+      document.getElementById('next-drop').textContent = `Next drop in ${Math.floor(diffMin/60)}h ${diffMin%60}m (08:17 / 20:17 IST)`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function updateTrackedCount() {
+      const n = Object.values(localState.items || {}).filter(x => x && x.status && x.status !== 'dismissed').length;
+      document.getElementById('tab-tracked').textContent = `Tracked (${n})`;
+    }
+
+    function renderStats() {
+      const s = data.stats || {};
+      document.getElementById('s-total').textContent = s.total_jobs ?? data.jobs.length;
+      document.getElementById('s-intern').textContent = s.internships ?? 0;
+      document.getElementById('s-entry').textContent = s.entry_level ?? 0;
+      document.getElementById('s-india').textContent = s.india_eligible ?? 0;
+      document.getElementById('s-feeds').textContent = `${s.healthy_feeds ?? 0}/${s.registry_total ?? 0}`;
+      document.getElementById('s-disc').textContent = `+${s.newly_discovered ?? 0}`;
+      document.getElementById('last-sync').textContent = data.synced_at_ist ? `Last sync: ${data.synced_at_ist}` : 'Last sync: awaiting first run';
+    }
+
+    function populatePlatforms() {
+      const platforms = [...new Set((data.jobs || []).map(j => j.platform))].sort();
+      document.getElementById('f-platform').innerHTML = '<option value="ALL">All ATS</option>' + platforms.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    }
+
+    function renderTrackPills() {
+      document.getElementById('track-pills').innerHTML = TRACKS.map(t => `<button class="pill ${selectedTrack === t ? 'active' : ''}" data-track="${esc(t)}">${esc(t)}</button>`).join('');
+    }
+
+    function filteredJobs() {
+      const q = document.getElementById('q-search').value.trim().toLowerCase();
+      const lvl = document.getElementById('f-level').value;
+      const elig = document.getElementById('f-elig').value;
+      const plat = document.getElementById('f-platform').value;
+      const stFilter = document.getElementById('f-status').value;
+
+      return (data.jobs || []).filter(j => {
+        const entry = localState.items[j.id] || {};
+        if (view === 'drops' && entry.status === 'dismissed') return false;
+        if (view === 'tracked' && (!entry.status || (stFilter !== 'ANY' && entry.status !== stFilter))) return false;
+        if (lvl !== 'ALL' && j.level !== lvl) return false;
+        if (plat !== 'ALL' && j.platform !== plat) return false;
+        if (elig === 'INDIA_POOL' && !j.india_eligible) return false;
+        if (elig !== 'ALL' && elig !== 'INDIA_POOL' && j.eligibility !== elig) return false;
+        if (selectedTrack !== 'All' && !(j.tracks || []).includes(selectedTrack)) return false;
+        if (q && !`${j.title} ${j.company} ${j.location} ${(j.tracks || []).join(' ')} ${j.snippet}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderDrops() {
+      const el = document.getElementById('view-drops');
+      const jobs = filteredJobs();
+      if (!data.jobs || !data.jobs.length) {
+        el.innerHTML = `<div class="empty"><h3>No drops synced yet</h3><p>Run <code>python3 fetch_jobs.py</code> locally or trigger <strong>0xDrop Sync &amp; Deploy</strong> in GitHub Actions.</p></div>`;
+        return;
+      }
+      if (!jobs.length) {
+        el.innerHTML = `<div class="empty"><h3>No matching roles</h3><p>Try widening your region, track, or keyword filter.</p></div>`;
+        return;
+      }
+      el.innerHTML = `<div class="grid">${jobs.map(j => {
+        const st = localState.items[j.id] || { status: '', note: '' };
+        const eligClass = j.eligibility.startsWith('India') ? 'b-green' : (j.eligibility === 'Global Remote' ? 'b-cyan' : 'b-amber');
+        const levelClass = j.level === 'Internship' ? 'b-green' : 'b-cyan';
+        const trackBadges = (j.tracks || []).map(t => `<span class="badge b-muted">${esc(t)}</span>`).join('');
+        const opts = STATUS_OPTIONS.map(([v, label]) => `<option value="${v}" ${st.status === v ? 'selected' : ''}>${label}</option>`).join('');
+        return `<article class="card" data-id="${esc(j.id)}">
+          <div class="card-top">
+            <div><h3>${esc(j.title)}</h3><div class="company">${esc(j.company)} · ${esc(j.location)}</div></div>
+            <span class="badge b-muted">${esc(j.platform)}</span>
+          </div>
+          <div class="badges"><span class="badge ${levelClass}">${esc(j.level)}</span><span class="badge ${eligClass}">${esc(j.eligibility)}</span>${trackBadges}</div>
+          <p class="snippet">${esc(j.snippet || 'Open official posting for full description.')}</p>
+          ${view === 'tracked' ? `<input class="note-input" data-note-id="${esc(j.id)}" placeholder="Private note (saved in browser)…" value="${esc(st.note || '')}" />` : ''}
+          <div class="card-foot">
+            <span style="font-size:0.78rem;color:var(--muted)">Posted ${esc(daysAgo(j.posted_at))}</span>
+            <div class="card-actions">
+              <select data-status-id="${esc(j.id)}" aria-label="Application status">${opts}</select>
+              <a class="apply-btn" href="${safeUrl(j.apply_url)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>
+            </div>
+          </div>
+        </article>`;
+      }).join('')}</div>`;
+    }
+
+    function renderEngine() {
+      document.getElementById('discovery-log').textContent = (data.discovery_log && data.discovery_log.length) ? data.discovery_log.join('\n') : 'No sync runs logged yet.';
+      const q = document.getElementById('q-health').value.trim().toLowerCase();
+      const rows = (data.feed_health || []).filter(r => !q || `${r.company} ${r.platform} ${r.status} ${r.note}`.toLowerCase().includes(q));
+      const cls = st => st === 'healthy' ? 'b-green' : st === 'empty' ? 'b-cyan' : st === 'blocked' ? 'b-amber' : 'b-red';
+      document.getElementById('health-body').innerHTML = rows.map(r => `<tr>
+        <td><a href="${safeUrl(r.board_url)}" target="_blank" rel="noopener noreferrer">${esc(r.company)}</a></td>
+        <td>${esc(r.platform)}</td><td><span class="badge b-muted">${esc(r.origin)}</span></td>
+        <td><span class="badge ${cls(r.status)}">${esc(r.status)}</span></td>
+        <td>${esc(r.matched_jobs)}</td><td>${esc(r.failures)}</td><td style="color:var(--muted)">${esc(r.note)}</td>
+      </tr>`).join('') || '<tr><td colspan="7" style="color:var(--muted)">No feed health rows yet.</td></tr>';
+    }
+
+    function render() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      document.getElementById('view-drops').classList.toggle('hidden', view === 'engine');
+      document.getElementById('controls-bar').classList.toggle('hidden', view === 'engine');
+      document.getElementById('view-engine').classList.toggle('hidden', view !== 'engine');
+      document.getElementById('f-status').classList.toggle('hidden', view !== 'tracked');
+      if (view === 'engine') renderEngine(); else renderDrops();
+    }
+
+    document.addEventListener('click', e => {
+      const tb = e.target.closest('.tab-btn');
+      if (tb) { view = tb.dataset.view; render(); return; }
+      const pill = e.target.closest('.pill');
+      if (pill) { selectedTrack = pill.dataset.track; renderTrackPills(); renderDrops(); }
+    });
+    document.addEventListener('change', e => {
+      const stSel = e.target.closest('[data-status-id]');
+      if (stSel) {
+        const id = stSel.dataset.statusId, val = stSel.value;
+        localState.items[id] = localState.items[id] || {};
+        localState.items[id].status = val;
+        localState.items[id].updatedAt = new Date().toISOString();
+        if (!val && !localState.items[id].note) delete localState.items[id];
+        saveState();
+        if (view === 'tracked' || val === 'dismissed') renderDrops();
+        return;
+      }
+      if (['f-level','f-elig','f-platform','f-status'].includes(e.target.id)) renderDrops();
+    });
+    document.addEventListener('input', e => {
+      const note = e.target.closest('[data-note-id]');
+      if (note) { const id = note.dataset.noteId; localState.items[id] = localState.items[id] || {}; localState.items[id].note = note.value; saveState(); return; }
+      if (e.target.id === 'q-search') renderDrops();
+      if (e.target.id === 'q-health') renderEngine();
+    });
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ app: '0xDrop', exported_at: new Date().toISOString(), state: localState }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `0xdrop-tracker-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+    });
+    document.getElementById('btn-import').addEventListener('click', () => document.getElementById('import-file').click());
+    document.getElementById('import-file').addEventListener('change', async e => {
+      const file = e.target.files[0]; if (!file) return;
+      try { const p = JSON.parse(await file.text()); if (p.state && typeof p.state.items === 'object') { localState = { items: { ...localState.items, ...p.state.items } }; saveState(); render(); } }
+      catch { alert('Invalid backup file.'); }
+      e.target.value = '';
+    });
+
+    (async () => {
+      renderTrackPills(); updateTrackedCount();
+      try {
+        const resp = await fetch('./jobs.json', { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        data = await resp.json();
+      } catch {
+        document.getElementById('view-drops').innerHTML = `<div class="empty"><h3>Could not load jobs.json</h3><p>Serve this folder with <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>.</p></div>`;
+        return;
+      }
+      renderStats(); populatePlatforms(); render();
+    })();
+  </script>
+</body>
+</html>

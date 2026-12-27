@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "synced_at_utc": null,
+  "synced_at_ist": null,
+  "stats": {
+    "total_jobs": 0,
+    "internships": 0,
+    "entry_level": 0,
+    "india_eligible": 0,
+    "registry_total": 37,
+    "healthy_feeds": 0,
+    "newly_discovered": 0,
+    "pruned_feeds": 0
+  },
+  "discovery_log": [],
+  "feed_health": [],
+  "jobs": []
+}
