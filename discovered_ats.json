@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "updated_at_ist": null,
+  "entries": [
+    { "id": "greenhouse:cloudsek", "company": "CloudSEK", "platform": "greenhouse", "config": { "slug": "cloudsek" }, "origin": "seed", "status": "pending", "consecutive_failures": 0 },
+    { "id": "greenhouse:rubrik", "company": "Rubrik", "platform": "greenhouse", "config": { "slug": "rubrik" }, "origin": "seed", "status": "pending", "consecutive_failures": 0 },
+    { "id": "ashby:1password", "company": "1Password", "platform": "ashby", "config": { "slug": "1password" }, "origin": "seed", "status": "pending", "consecutive_failures": 0 },
+    { "id": "ashby:supabase", "company": "Supabase", "platform": "ashby", "config": { "slug": "supabase" }, "origin": "seed", "status": "pending", "consecutive_failures": 0 },
+    { "id": "ashby:notion", "company": "Notion", "platform": "ashby", "config": { "slug": "notion" }, "origin": "seed", "status": "pending", "consecutive_failures": 0 }
+  ]
+}
