@@ -148,6 +148,63 @@
       "discovered_at_ist": "2026-12-31 19:41 IST",
       "last_success_ist": "2026-12-31 19:42 IST",
       "last_error": ""
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "charlesriverassociates",
+      "company": "Charlesriverassociates",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:09Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "centerforstrategicandinternationalstudiesinc",
+      "company": "Centerforstrategicandinternationalstudiesinc",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:09Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "thebrattlegroup",
+      "company": "Thebrattlegroup",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:10Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "americaninstitutesforresearch",
+      "company": "Americaninstitutesforresearch",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:11Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "antora",
+      "company": "Antora",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:12Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "studentinternships",
+      "company": "Studentinternships",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:13Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "partnershipforpublicservice",
+      "company": "Partnershipforpublicservice",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:13Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "codeforamerica",
+      "company": "Codeforamerica",
+      "origin": "discovered",
+      "added_at": "2026-12-31T15:27:14Z"
     }
-  ]
+  ],
+  "updated_at": "2026-12-31T15:27:15Z"
 }
