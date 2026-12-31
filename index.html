@@ -1,359 +1,380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>0xDrop — Cybersecurity Internship & Entry-Level Radar</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>0xDrop — Cybersecurity, Support &amp; Fresher Radar</title>
   <style>
     :root {
-      --bg: #0a0f14; --surface: #111821; --surface-2: #16202c; --border: #223042;
-      --text: #e6edf5; --muted: #8ea0b5; --accent: #10b981; --accent-soft: rgba(16,185,129,.14);
-      --cyan: #22d3ee; --cyan-soft: rgba(34,211,238,.14); --amber: #f59e0b; --amber-soft: rgba(245,158,11,.14);
-      --red: #ef4444; --red-soft: rgba(239,68,68,.14); --radius: 12px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --bg:#0b0f14; --card:#121821; --card2:#0f141c; --line:#222c3a;
+      --txt:#e6edf3; --muted:#8b9bb0; --cyan:#22d3ee; --green:#10b981;
+      --amber:#f59e0b; --violet:#a78bfa; --red:#f87171;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 18px 60px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo { font-family: var(--mono); font-weight: 800; font-size: 1.25rem; padding: 8px 12px; border-radius: 10px; background: linear-gradient(135deg,#064e3b,#0e7490); color: #ecfdf5; }
-    .brand h1 { margin: 0; font-size: 1.2rem; }
-    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
-    .sync-box { font-family: var(--mono); font-size: 0.8rem; background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 2px; text-align: right; }
-    .sync-box .live { color: var(--accent); }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 10px; margin: 18px 0; }
-    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
-    .stat .val { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; }
-    .stat .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; justify-content: space-between; }
-    .tab-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn, .pill, select, input[type="search"], button.btn { font-family: inherit; font-size: 0.84rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 7px 14px; cursor: pointer; }
-    .tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: #a7f3d0; font-weight: 600; }
-    .pill.active { background: var(--cyan-soft); border-color: var(--cyan); color: #cffafe; }
-    button.btn:hover, .tab-btn:hover, .pill:hover { border-color: var(--muted); }
-    .controls { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .control-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input[type="search"] { flex: 1 1 240px; border-radius: 10px; cursor: text; padding: 8px 12px; }
-    select { border-radius: 10px; padding: 8px 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(340px,1fr)); gap: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .card:hover { border-color: #35506d; }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
-    .company { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .badge { font-family: var(--mono); font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; border: 1px solid transparent; }
-    .b-green { background: var(--accent-soft); color: #6ee7b7; border-color: rgba(16,185,129,.3); }
-    .b-cyan { background: var(--cyan-soft); color: #67e8f9; border-color: rgba(34,211,238,.3); }
-    .b-amber { background: var(--amber-soft); color: #fcd34d; border-color: rgba(245,158,11,.3); }
-    .b-red { background: var(--red-soft); color: #fca5a5; border-color: rgba(239,68,68,.3); }
-    .b-muted { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
-    .snippet { font-size: 0.83rem; color: #b7c6d8; margin: 0; }
-    .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-    .card-actions { display: flex; gap: 8px; align-items: center; }
-    .apply-btn { background: var(--accent); color: #052e16; font-weight: 700; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; }
-    .apply-btn:hover { text-decoration: none; filter: brightness(1.08); }
-    .note-input { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 6px 9px; font-size: 0.8rem; font-family: inherit; }
-    .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 36px 20px; text-align: center; color: var(--muted); }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
-    .log-box { font-family: var(--mono); font-size: 0.78rem; background: #070b0f; border: 1px solid var(--border); border-radius: 8px; padding: 12px; max-height: 220px; overflow-y: auto; white-space: pre-wrap; color: #a7f3d0; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-family: var(--mono); font-size: 0.74rem; }
-    .table-wrap { overflow-x: auto; }
-    .hidden { display: none !important; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--bg); color:var(--txt); }
+    .wrap { max-width:1160px; margin:0 auto; padding:20px 16px 56px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:16px; }
+    h1 { margin:0; font-size:21px; letter-spacing:.3px; }
+    h1 span { color:var(--cyan); }
+    .sub { font-size:12px; color:var(--muted); margin-top:4px; }
+    .head-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    a { color:var(--cyan); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    button, .btn {
+      font:inherit; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+      padding:7px 11px; border:1px solid var(--line); border-radius:7px; background:var(--card2); color:var(--txt);
+    }
+    button:hover, .btn:hover { border-color:var(--cyan); text-decoration:none; }
+    .btn-applied { border-color:#2a3748; color:var(--muted); }
+    .btn-applied.on { border-color:var(--green); background:rgba(16,185,129,.14); color:#6ee7b7; }
+
+    .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:16px; }
+    .tab {
+      text-align:left; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
+      background:var(--card); display:flex; flex-direction:column; gap:3px;
+    }
+    .tab strong { font-size:14px; color:var(--txt); }
+    .tab small { font-size:11px; color:var(--muted); }
+    .tab.active { border-color:var(--cyan); background:#13202d; }
+    .tab.active.lp { border-color:var(--green); background:#10221c; }
+
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:13px; margin-bottom:14px; }
+    .panel h2 { margin:0 0 9px; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; }
+    .launchers { display:flex; flex-wrap:wrap; gap:8px; }
+    .hot { border-color:var(--green); color:#a7f3d0; }
+
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center; }
+    input[type="search"], select {
+      background:var(--card2); border:1px solid var(--line); color:var(--txt);
+      padding:7px 10px; border-radius:7px; font:inherit; font-size:12px;
+    }
+    input[type="search"] { flex:1; min-width:210px; }
+    .status-line { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--muted); margin-bottom:12px; }
+
+    .list { display:grid; gap:10px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:13px 14px; transition:border-color .15s; }
+    .card.is-applied { border-color:rgba(16,185,129,.45); opacity:.82; }
+    .card.is-past { opacity:.76; }
+    .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+    .title { font-size:15px; font-weight:600; color:var(--txt); }
+    .badges { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+    .badge { font-size:10px; padding:2px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); letter-spacing:.3px; }
+    .badge.new { border-color:var(--green); color:#6ee7b7; }
+    .badge.past { border-color:#4b5563; color:#9ca3af; }
+    .badge.lp { border-color:var(--green); color:#a7f3d0; }
+    .badge.cyber { border-color:var(--cyan); color:var(--cyan); }
+    .badge.support { border-color:var(--amber); color:#fcd34d; }
+    .badge.research { border-color:var(--violet); color:#ddd6fe; }
+    .meta { font-size:12px; color:var(--muted); margin:6px 0; }
+    .reasons { display:flex; gap:6px; flex-wrap:wrap; margin:5px 0 6px; }
+    .chip { font-size:10px; padding:1px 6px; border-radius:4px; background:#0b131b; border:1px solid #1e2d3d; color:#b6c6d8; }
+    .snip { font-size:12px; color:#b6c3d2; margin:4px 0 8px; }
+    .foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; padding-top:6px; border-top:1px solid #1b2430; }
+    .foot-right { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+
+    details { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    summary { cursor:pointer; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.7px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; margin-top:10px; }
+    th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); }
+    .hidden { display:none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">
-        <div class="logo">0xDrop</div>
-        <div>
-          <h1>Cybersecurity Internship &amp; Entry-Level Radar</h1>
-          <p>Zero-server · Open-world ATS discovery · Official career feeds only</p>
-        </div>
+      <div>
+        <h1><span>0xDrop</span> // Career &amp; Fresher Radar</h1>
+        <div id="syncInfo" class="sub">Loading jobs.json…</div>
       </div>
-      <div class="sync-box">
-        <span class="live" id="ist-clock">IST --:--:--</span>
-        <span id="last-sync">Last sync: not yet run</span>
-        <span id="next-drop" style="color:var(--muted)">Next drop: calculating…</span>
+      <div class="head-actions">
+        <span id="appliedCount" class="badge lp">Applied: 0</span>
+        <button id="exportBtn" type="button">Export Applied</button>
+        <label class="btn" style="cursor:pointer;">
+          Import Applied
+          <input id="importInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
       </div>
     </header>
 
-    <section class="stats-grid">
-      <div class="stat"><div class="val" id="s-total">0</div><div class="lbl">Live Drops</div></div>
-      <div class="stat"><div class="val" id="s-intern">0</div><div class="lbl">Internships</div></div>
-      <div class="stat"><div class="val" id="s-entry">0</div><div class="lbl">Entry-Level</div></div>
-      <div class="stat"><div class="val" id="s-india">0</div><div class="lbl">India / Global Remote</div></div>
-      <div class="stat"><div class="val" id="s-feeds">0</div><div class="lbl">Reachable ATS Feeds</div></div>
-      <div class="stat"><div class="val" id="s-disc">+0</div><div class="lbl">Newly Discovered</div></div>
-    </section>
-
     <div class="tabs">
-      <div class="tab-group">
-        <button class="tab-btn active" data-view="drops">Live Drops</button>
-        <button class="tab-btn" data-view="tracked" id="tab-tracked">Tracked (0)</button>
-        <button class="tab-btn" data-view="engine">Discovery Engine</button>
-      </div>
-      <div class="tab-group">
-        <button class="btn" id="btn-export">Export State</button>
-        <button class="btn" id="btn-import">Import State</button>
-        <input type="file" id="import-file" accept=".json" class="hidden" />
-      </div>
+      <button class="tab active lp" data-tab="launchpad" type="button">
+        <strong id="lblLaunchpad">3. Fresher Launchpad</strong>
+        <small>Low-skill, IT support, research &amp; fastest-to-land roles</small>
+      </button>
+      <button class="tab" data-tab="ats" type="button">
+        <strong id="lblAts">1. ATS Direct</strong>
+        <small>Official company portals (Greenhouse, Lever, Ashby &amp; more)</small>
+      </button>
+      <button class="tab" data-tab="radar" type="button">
+        <strong id="lblRadar">2. Radar &amp; Google Jobs</strong>
+        <small>SerpApi Google Jobs, Himalayas, Jobicy, Remote OK, HN…</small>
+      </button>
     </div>
 
-    <section class="controls" id="controls-bar">
-      <div class="control-row">
-        <input type="search" id="q-search" placeholder="Search role, company, track, city…" />
-        <select id="f-level">
-          <option value="ALL">All levels</option>
-          <option value="Internship">Internship</option>
-          <option value="Entry-Level">Entry-Level</option>
-        </select>
-        <select id="f-elig">
-          <option value="ALL">All regions</option>
-          <option value="INDIA_POOL">India + Global Remote</option>
-          <option value="India Remote">India Remote</option>
-          <option value="India">India</option>
-          <option value="Global Remote">Global Remote</option>
-          <option value="Global">Global</option>
-        </select>
-        <select id="f-platform"><option value="ALL">All ATS</option></select>
-        <select id="f-status" class="hidden">
-          <option value="ANY">Any tracked status</option>
-          <option value="saved">Saved</option>
-          <option value="applied">Applied</option>
-          <option value="assessment">Assessment</option>
-          <option value="interview">Interview</option>
-          <option value="offer">Offer</option>
-          <option value="rejected">Rejected</option>
-          <option value="dismissed">Dismissed</option>
-        </select>
+    <section id="launchersBox" class="panel hidden">
+      <h2>Live 1-Hour Launchers (Google Jobs &amp; LinkedIn — Free, No API Limits)</h2>
+      <div class="launchers">
+        <a class="btn hot" target="_blank" rel="noopener" href="https://www.google.com/search?udm=8&q=cybersecurity+intern+OR+SOC+analyst+OR+IT+help+desk+fresher+India&tbs=qdr:h">Google Jobs · Past 1h</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?udm=8&q=technical+support+L1+OR+research+intern+fresher+India&tbs=qdr:d">Google Jobs Support/Research · 24h</a>
+        <a class="btn hot" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=cybersecurity%20intern%20OR%20help%20desk%20fresher&location=India&f_TPR=r3600">LinkedIn Jobs · Past 1h</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=technical%20support%20OR%20manual%20QA%20fresher&location=India&f_TPR=r3600">LinkedIn Support/QA · 1h</a>
+        <a class="btn" target="_blank" rel="noopener" href='https://www.linkedin.com/search/results/content/?keywords=%22hiring%22%20(cybersecurity%20OR%20SOC%20OR%20%22help%20desk%22%20OR%20%22technical%20support%22)%20(intern%20OR%20fresher)&sortBy=%22date_posted%22&datePosted=%22past-24h%22'>LinkedIn Posts · Latest 24h</a>
+        <a class="btn hot" target="_blank" rel="noopener" href="https://www.google.com/search?q=site:linkedin.com/posts+(cybersecurity+OR+SOC+OR+helpdesk+OR+research)+(intern+OR+fresher+OR+hiring)+India&tbs=qdr:h">Google Dork: LinkedIn Posts · 1h</a>
       </div>
-      <div class="control-row" id="track-pills"></div>
+      <div class="sub" style="margin-top:8px;">Tip: open LinkedIn <strong>Past 1h</strong> links in an Incognito/logged-out window for strict 1-hour results.</div>
     </section>
 
-    <main id="view-drops"></main>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search title, company, location, source…" />
+      <select id="cat">
+        <option value="">All roles</option>
+        <option value="cyber">Cybersecurity</option>
+        <option value="it_support">IT Help Desk / Support</option>
+        <option value="research">Research / QA</option>
+      </select>
+      <select id="loc">
+        <option value="india_remote">India / Remote</option>
+        <option value="india">India only</option>
+        <option value="all">All Global</option>
+      </select>
+      <select id="appFilter">
+        <option value="all">All status</option>
+        <option value="unapplied">Not Applied</option>
+        <option value="applied">Applied ✓</option>
+      </select>
+      <select id="src"><option value="">All sources</option></select>
+    </div>
 
-    <section id="view-engine" class="hidden">
-      <div class="panel">
-        <h3 style="margin-top:0">Latest Discovery Log</h3>
-        <div class="log-box" id="discovery-log">No sync runs logged yet. Run `python3 fetch_jobs.py` or trigger GitHub Actions.</div>
-      </div>
-      <div class="panel">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
-          <h3 style="margin:0">ATS Registry Health</h3>
-          <input type="search" id="q-health" placeholder="Filter companies or platforms…" style="max-width:280px" />
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>COMPANY</th><th>PLATFORM</th><th>ORIGIN</th><th>STATUS</th><th>ROLES</th><th>FAILS</th><th>NOTE</th></tr>
-            </thead>
-            <tbody id="health-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+    <div class="status-line">
+      <span id="shownInfo">Showing 0 roles</span>
+      <span>Refresh: every 3 hours · Existing roles persist automatically</span>
+    </div>
+
+    <div id="jobs" class="list"></div>
+
+    <details>
+      <summary>Source Health, Google Jobs Quota &amp; Discord Status</summary>
+      <table>
+        <thead><tr><th>Source</th><th>Matched</th><th>Status</th></tr></thead>
+        <tbody id="healthBody"></tbody>
+      </table>
+    </details>
   </div>
 
   <script>
-    const STATE_KEY = '0xdrop_state_v1';
-    const TRACKS = ['All','AppSec','SOC / Blue Team','Red Team / Pentest','Cloud Security','DFIR / Threat Intel','GRC','IAM / Product Sec','Network Security','General Security'];
-    const STATUS_OPTIONS = [['','Track…'],['saved','Saved'],['applied','Applied'],['assessment','Assessment'],['interview','Interview'],['offer','Offer'],['rejected','Rejected'],['dismissed','Dismissed']];
+    const STORE_KEY = "0xdrop_applied_v2";
+    let appliedMap = {};
+    try { appliedMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { appliedMap = {}; }
 
-    let data = { stats: {}, discovery_log: [], feed_health: [], jobs: [] };
-    let view = 'drops';
-    let selectedTrack = 'All';
-    let localState = (() => { try { return JSON.parse(localStorage.getItem(STATE_KEY)) || { items: {} }; } catch { return { items: {} }; } })();
+    let activeTab = "launchpad";
+    let allJobs = [];
 
-    const saveState = () => { localStorage.setItem(STATE_KEY, JSON.stringify(localState)); updateTrackedCount(); };
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
-    const safeUrl = u => { try { const p = new URL(u); return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '#'; } catch { return '#'; } };
+    const saveApplied = () => {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(appliedMap)); } catch {}
+      const cnt = Object.keys(appliedMap).filter(k => appliedMap[k]).length;
+      document.getElementById("appliedCount").textContent = `Applied: ${cnt}`;
+    };
 
-    function daysAgo(iso) {
-      if (!iso) return 'Date N/A';
-      const ms = Date.now() - Date.parse(iso);
-      if (Number.isNaN(ms)) return 'Date N/A';
-      const d = Math.floor(ms / 86400000);
-      return d <= 0 ? 'Today' : (d === 1 ? '1d ago' : `${d}d ago`);
-    }
+    const okUrl = (u) => {
+      try {
+        const p = new URL(u);
+        return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "#";
+      } catch { return "#"; }
+    };
 
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('ist-clock').textContent = 'IST ' + new Intl.DateTimeFormat('en-IN', {
-        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-      }).format(now);
-      const targets = [
-        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 2, 47, 0),
-        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 14, 47, 0),
-        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 2, 47, 0),
-      ];
-      const diffMin = Math.max(0, Math.floor((targets.find(t => t > now.getTime()) - now.getTime()) / 60000));
-      document.getElementById('next-drop').textContent = `Next drop in ${Math.floor(diffMin/60)}h ${diffMin%60}m (08:17 / 20:17 IST)`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function updateTrackedCount() {
-      const n = Object.values(localState.items || {}).filter(x => x && x.status && x.status !== 'dismissed').length;
-      document.getElementById('tab-tracked').textContent = `Tracked (${n})`;
-    }
-
-    function renderStats() {
-      const s = data.stats || {};
-      document.getElementById('s-total').textContent = s.total_jobs ?? data.jobs.length;
-      document.getElementById('s-intern').textContent = s.internships ?? 0;
-      document.getElementById('s-entry').textContent = s.entry_level ?? 0;
-      document.getElementById('s-india').textContent = s.india_eligible ?? 0;
-      document.getElementById('s-feeds').textContent = `${s.healthy_feeds ?? 0}/${s.registry_total ?? 0}`;
-      document.getElementById('s-disc').textContent = `+${s.newly_discovered ?? 0}`;
-      document.getElementById('last-sync').textContent = data.synced_at_ist ? `Last sync: ${data.synced_at_ist}` : 'Last sync: awaiting first run';
-    }
-
-    function populatePlatforms() {
-      const platforms = [...new Set((data.jobs || []).map(j => j.platform))].sort();
-      document.getElementById('f-platform').innerHTML = '<option value="ALL">All ATS</option>' + platforms.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-    }
-
-    function renderTrackPills() {
-      document.getElementById('track-pills').innerHTML = TRACKS.map(t => `<button class="pill ${selectedTrack === t ? 'active' : ''}" data-track="${esc(t)}">${esc(t)}</button>`).join('');
-    }
-
-    function filteredJobs() {
-      const q = document.getElementById('q-search').value.trim().toLowerCase();
-      const lvl = document.getElementById('f-level').value;
-      const elig = document.getElementById('f-elig').value;
-      const plat = document.getElementById('f-platform').value;
-      const stFilter = document.getElementById('f-status').value;
-
-      return (data.jobs || []).filter(j => {
-        const entry = localState.items[j.id] || {};
-        if (view === 'drops' && entry.status === 'dismissed') return false;
-        if (view === 'tracked' && (!entry.status || (stFilter !== 'ANY' && entry.status !== stFilter))) return false;
-        if (lvl !== 'ALL' && j.level !== lvl) return false;
-        if (plat !== 'ALL' && j.platform !== plat) return false;
-        if (elig === 'INDIA_POOL' && !j.india_eligible) return false;
-        if (elig !== 'ALL' && elig !== 'INDIA_POOL' && j.eligibility !== elig) return false;
-        if (selectedTrack !== 'All' && !(j.tracks || []).includes(selectedTrack)) return false;
-        if (q && !`${j.title} ${j.company} ${j.location} ${(j.tracks || []).join(' ')} ${j.snippet}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-    }
-
-    function renderDrops() {
-      const el = document.getElementById('view-drops');
-      const jobs = filteredJobs();
-      if (!data.jobs || !data.jobs.length) {
-        el.innerHTML = `<div class="empty"><h3>No drops synced yet</h3><p>Run <code>python3 fetch_jobs.py</code> locally or trigger <strong>0xDrop Sync &amp; Deploy</strong> in GitHub Actions.</p></div>`;
-        return;
-      }
-      if (!jobs.length) {
-        el.innerHTML = `<div class="empty"><h3>No matching roles</h3><p>Try widening your region, track, or keyword filter.</p></div>`;
-        return;
-      }
-      el.innerHTML = `<div class="grid">${jobs.map(j => {
-        const st = localState.items[j.id] || { status: '', note: '' };
-        const eligClass = j.eligibility.startsWith('India') ? 'b-green' : (j.eligibility === 'Global Remote' ? 'b-cyan' : 'b-amber');
-        const levelClass = j.level === 'Internship' ? 'b-green' : 'b-cyan';
-        const trackBadges = (j.tracks || []).map(t => `<span class="badge b-muted">${esc(t)}</span>`).join('');
-        const opts = STATUS_OPTIONS.map(([v, label]) => `<option value="${v}" ${st.status === v ? 'selected' : ''}>${label}</option>`).join('');
-        return `<article class="card" data-id="${esc(j.id)}">
-          <div class="card-top">
-            <div><h3>${esc(j.title)}</h3><div class="company">${esc(j.company)} · ${esc(j.location)}</div></div>
-            <span class="badge b-muted">${esc(j.platform)}</span>
-          </div>
-          <div class="badges"><span class="badge ${levelClass}">${esc(j.level)}</span><span class="badge ${eligClass}">${esc(j.eligibility)}</span>${trackBadges}</div>
-          <p class="snippet">${esc(j.snippet || 'Open official posting for full description.')}</p>
-          ${view === 'tracked' ? `<input class="note-input" data-note-id="${esc(j.id)}" placeholder="Private note (saved in browser)…" value="${esc(st.note || '')}" />` : ''}
-          <div class="card-foot">
-            <span style="font-size:0.78rem;color:var(--muted)">Posted ${esc(daysAgo(j.posted_at))}</span>
-            <div class="card-actions">
-              <select data-status-id="${esc(j.id)}" aria-label="Application status">${opts}</select>
-              <a class="apply-btn" href="${safeUrl(j.apply_url)}" target="_blank" rel="noopener noreferrer">Apply ↗</a>
-            </div>
-          </div>
-        </article>`;
-      }).join('')}</div>`;
-    }
-
-    function renderEngine() {
-      document.getElementById('discovery-log').textContent = (data.discovery_log && data.discovery_log.length) ? data.discovery_log.join('\n') : 'No sync runs logged yet.';
-      const q = document.getElementById('q-health').value.trim().toLowerCase();
-      const rows = (data.feed_health || []).filter(r => !q || `${r.company} ${r.platform} ${r.status} ${r.note}`.toLowerCase().includes(q));
-      const cls = st => st === 'healthy' ? 'b-green' : st === 'empty' ? 'b-cyan' : st === 'blocked' ? 'b-amber' : 'b-red';
-      document.getElementById('health-body').innerHTML = rows.map(r => `<tr>
-        <td><a href="${safeUrl(r.board_url)}" target="_blank" rel="noopener noreferrer">${esc(r.company)}</a></td>
-        <td>${esc(r.platform)}</td><td><span class="badge b-muted">${esc(r.origin)}</span></td>
-        <td><span class="badge ${cls(r.status)}">${esc(r.status)}</span></td>
-        <td>${esc(r.matched_jobs)}</td><td>${esc(r.failures)}</td><td style="color:var(--muted)">${esc(r.note)}</td>
-      </tr>`).join('') || '<tr><td colspan="7" style="color:var(--muted)">No feed health rows yet.</td></tr>';
-    }
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
 
     function render() {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-      document.getElementById('view-drops').classList.toggle('hidden', view === 'engine');
-      document.getElementById('controls-bar').classList.toggle('hidden', view === 'engine');
-      document.getElementById('view-engine').classList.toggle('hidden', view !== 'engine');
-      document.getElementById('f-status').classList.toggle('hidden', view !== 'tracked');
-      if (view === 'engine') renderEngine(); else renderDrops();
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const cat = document.getElementById("cat").value;
+      const loc = document.getElementById("loc").value;
+      const appF = document.getElementById("appFilter").value;
+      const src = document.getElementById("src").value;
+
+      document.getElementById("launchersBox").classList.toggle("hidden", activeTab !== "radar");
+
+      const list = allJobs.filter(j => {
+        if (activeTab === "ats" && j.feed !== "ats") return false;
+        if (activeTab === "radar" && j.feed !== "radar") return false;
+        if (activeTab === "launchpad" && !j.launchpad) return false;
+        if (cat && j.category !== cat) return false;
+        if (loc === "india" && !j.is_india) return false;
+        if (loc === "india_remote" && !j.india_or_remote) return false;
+        const isApp = !!appliedMap[j.id];
+        if (appF === "applied" && !isApp) return false;
+        if (appF === "unapplied" && isApp) return false;
+        if (src && j.source_name !== src) return false;
+        if (q) {
+          const hay = `${j.title} ${j.company} ${j.location} ${j.source_name} ${j.snippet || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (activeTab === "launchpad") {
+        list.sort((a, b) => (b.active - a.active) || (b.land_score - a.land_score) || String(b.first_seen).localeCompare(String(a.first_seen)));
+      }
+
+      document.getElementById("shownInfo").textContent = `Showing ${list.length} role(s) in this feed`;
+      const box = document.getElementById("jobs");
+      box.replaceChildren();
+
+      if (!list.length) {
+        box.appendChild(el("div", "panel", "No matching roles for this filter yet. Try switching Location to 'All Global' or run the GitHub Action once."));
+        return;
+      }
+
+      for (const j of list) {
+        const isApp = !!appliedMap[j.id];
+        const card = el("article", `card${isApp ? " is-applied" : ""}${j.active === false ? " is-past" : ""}`);
+
+        const top = el("div", "top");
+        const titleA = el("a", "title", j.title);
+        titleA.href = okUrl(j.url);
+        titleA.target = "_blank";
+        titleA.rel = "noopener";
+        top.appendChild(titleA);
+
+        const badges = el("div", "badges");
+        if (j.is_new) badges.appendChild(el("span", "badge new", "NEW <3h"));
+        if (j.active === false) badges.appendChild(el("span", "badge past", "PAST"));
+        if (j.launchpad) badges.appendChild(el("span", "badge lp", `LAND ${j.land_score || 0}`));
+        const catCls = j.category === "cyber" ? "cyber" : (j.category === "research" ? "research" : "support");
+        const catLbl = j.category === "cyber" ? "CYBER" : (j.category === "research" ? "RESEARCH/QA" : "IT SUPPORT");
+        badges.appendChild(el("span", `badge ${catCls}`, catLbl));
+        top.appendChild(badges);
+        card.appendChild(top);
+
+        const meta = [j.company, j.location];
+        if (j.salary) meta.push(j.salary);
+        if (j.posted) meta.push(`posted: ${String(j.posted).slice(0, 16).replace("T", " ")}`);
+        if (j.first_seen) meta.push(`found: ${new Date(j.first_seen).toLocaleDateString("en-IN")}`);
+        card.appendChild(el("div", "meta", meta.filter(Boolean).join("  ·  ")));
+
+        if (Array.isArray(j.reasons) && j.reasons.length) {
+          const rs = el("div", "reasons");
+          for (const r of j.reasons) rs.appendChild(el("span", "chip", r));
+          card.appendChild(rs);
+        }
+        if (j.snippet) {
+          card.appendChild(el("div", "snip", j.snippet + (j.snippet.length >= 218 ? "…" : "")));
+        }
+
+        const foot = el("div", "foot");
+        const srcWrap = el("span", "meta");
+        srcWrap.style.margin = "0";
+        srcWrap.textContent = "Source: ";
+        const srcA = el("a", "", j.source_name || j.source);
+        srcA.href = okUrl(j.source_url || j.url);
+        srcA.target = "_blank";
+        srcA.rel = "noopener"; // Keep followed link for source attribution rules
+        srcWrap.appendChild(srcA);
+        foot.appendChild(srcWrap);
+
+        const right = el("div", "foot-right");
+        const appBtn = el("button", `btn-applied${isApp ? " on" : ""}`, isApp ? "Applied ✓" : "Mark Applied");
+        appBtn.type = "button";
+        appBtn.addEventListener("click", () => {
+          if (appliedMap[j.id]) delete appliedMap[j.id];
+          else appliedMap[j.id] = new Date().toISOString();
+          saveApplied();
+          render();
+        });
+        right.appendChild(appBtn);
+
+        const openA = el("a", "btn", "Apply ↗");
+        openA.href = okUrl(j.url);
+        openA.target = "_blank";
+        openA.rel = "noopener";
+        right.appendChild(openA);
+
+        foot.appendChild(right);
+        card.appendChild(foot);
+        box.appendChild(card);
+      }
     }
 
-    document.addEventListener('click', e => {
-      const tb = e.target.closest('.tab-btn');
-      if (tb) { view = tb.dataset.view; render(); return; }
-      const pill = e.target.closest('.pill');
-      if (pill) { selectedTrack = pill.dataset.track; renderTrackPills(); renderDrops(); }
-    });
-    document.addEventListener('change', e => {
-      const stSel = e.target.closest('[data-status-id]');
-      if (stSel) {
-        const id = stSel.dataset.statusId, val = stSel.value;
-        localState.items[id] = localState.items[id] || {};
-        localState.items[id].status = val;
-        localState.items[id].updatedAt = new Date().toISOString();
-        if (!val && !localState.items[id].note) delete localState.items[id];
-        saveState();
-        if (view === 'tracked' || val === 'dismissed') renderDrops();
-        return;
+    async function load() {
+      saveApplied();
+      try {
+        const res = await fetch("jobs.json", { cache: "no-store" });
+        const data = await res.json();
+        allJobs = Array.isArray(data) ? data : (data.jobs || []);
+        const c = data.counts || {};
+        const dtStr = data.updated_at ? new Date(data.updated_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST" : "never";
+        document.getElementById("syncInfo").textContent =
+          `Last sync: ${dtStr}  ·  ${c.total ?? allJobs.length} stored (${c.new_3h ?? 0} new <3h)`;
+
+        document.getElementById("lblLaunchpad").textContent = `3. Fresher Launchpad (${c.launchpad ?? allJobs.filter(x => x.launchpad).length})`;
+        document.getElementById("lblAts").textContent = `1. ATS Direct (${c.ats ?? allJobs.filter(x => x.feed === "ats").length})`;
+        document.getElementById("lblRadar").textContent = `2. Radar & Google Jobs (${c.radar ?? allJobs.filter(x => x.feed === "radar").length})`;
+
+        const srcSel = document.getElementById("src");
+        srcSel.replaceChildren(el("option", "", "All sources"));
+        srcSel.firstChild.value = "";
+        for (const s of [...new Set(allJobs.map(j => j.source_name).filter(Boolean))].sort()) {
+          const opt = el("option", "", s);
+          opt.value = s;
+          srcSel.appendChild(opt);
+        }
+
+        const hb = document.getElementById("healthBody");
+        hb.replaceChildren();
+        for (const [k, v] of Object.entries(data.source_health || {})) {
+          const tr = document.createElement("tr");
+          tr.appendChild(el("td", "", k));
+          tr.appendChild(el("td", "", String(v.count ?? 0)));
+          tr.appendChild(el("td", "", v.status || ""));
+          hb.appendChild(tr);
+        }
+        render();
+      } catch {
+        document.getElementById("syncInfo").textContent = "Could not load jobs.json yet — trigger the GitHub Action once first.";
       }
-      if (['f-level','f-elig','f-platform','f-status'].includes(e.target.id)) renderDrops();
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        render();
+      });
     });
-    document.addEventListener('input', e => {
-      const note = e.target.closest('[data-note-id]');
-      if (note) { const id = note.dataset.noteId; localState.items[id] = localState.items[id] || {}; localState.items[id].note = note.value; saveState(); return; }
-      if (e.target.id === 'q-search') renderDrops();
-      if (e.target.id === 'q-health') renderEngine();
+    for (const id of ["q", "cat", "loc", "appFilter", "src"]) {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    }
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(appliedMap, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "0xdrop-applied.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
     });
-    document.getElementById('btn-export').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ app: '0xDrop', exported_at: new Date().toISOString(), state: localState }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `0xdrop-tracker-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href);
-    });
-    document.getElementById('btn-import').addEventListener('click', () => document.getElementById('import-file').click());
-    document.getElementById('import-file').addEventListener('change', async e => {
-      const file = e.target.files[0]; if (!file) return;
-      try { const p = JSON.parse(await file.text()); if (p.state && typeof p.state.items === 'object') { localState = { items: { ...localState.items, ...p.state.items } }; saveState(); render(); } }
-      catch { alert('Invalid backup file.'); }
-      e.target.value = '';
+    document.getElementById("importInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed && typeof parsed === "object") {
+          appliedMap = { ...appliedMap, ...parsed };
+          saveApplied();
+          render();
+        }
+      } catch { alert("Invalid JSON file."); }
+      e.target.value = "";
     });
 
-    (async () => {
-      renderTrackPills(); updateTrackedCount();
-      try {
-        const resp = await fetch('./jobs.json', { cache: 'no-store' });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        data = await resp.json();
-      } catch {
-        document.getElementById('view-drops').innerHTML = `<div class="empty"><h3>Could not load jobs.json</h3><p>Serve this folder with <code>python3 -m http.server 8000</code> and open <code>http://localhost:8000</code>.</p></div>`;
-        return;
-      }
-      renderStats(); populatePlatforms(); render();
-    })();
+    load();
   </script>
 </body>
 </html>

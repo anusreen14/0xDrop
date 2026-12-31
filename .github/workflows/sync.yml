@@ -1,0 +1,93 @@
+name: 0xDrop Sync & Deploy
+
+on:
+  schedule:
+    # Every 3 hours at :17 past the hour (off :00/:15/:30/:45 to avoid queue spikes)
+    # UTC 00:17, 03:17, 06:17, 09:17, 12:17, 15:17, 18:17, 21:17
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      skip_discovery:
+        description: 'Skip GitHub README discovery of new ATS boards'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+      test_discord:
+        description: 'Send a test ping to Discord webhook'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+
+permissions:
+  contents: write
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Run 0xDrop unified sync (ATS + Radar + Google Jobs + Discord)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          HIMALAYAS_API_KEY: ${{ secrets.HIMALAYAS_API_KEY }}
+          SKIP_DISCOVERY: ${{ github.event.inputs.skip_discovery || 'false' }}
+          TEST_DISCORD: ${{ github.event.inputs.test_discord || 'false' }}
+        run: |
+          ARGS=""
+          if [ "$SKIP_DISCOVERY" = "true" ]; then ARGS="$ARGS --no-discovery"; fi
+          if [ "$TEST_DISCORD" = "true" ]; then ARGS="$ARGS --test-discord"; fi
+          python3 fetch_jobs.py $ARGS
+
+      - name: Commit updated drop data
+        run: |
+          git config user.name "0xdrop-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jobs.json discovered_ats.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            STAMP=$(TZ=Asia/Kolkata date "+%Y-%m-%d %H:%M IST")
+            git commit -m "chore(drop): sync $STAMP [skip ci]"
+            git pull --rebase --autostash origin main
+            git push
+          fi
+
+      - name: Prepare public Pages artifact
+        run: |
+          mkdir -p _site
+          cp index.html jobs.json discovered_ats.json _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
