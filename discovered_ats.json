@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "updated_at_ist": "2026-12-31 19:42 IST",
+  "entries": [
+    {
+      "id": "greenhouse:cloudsek",
+      "company": "CloudSEK",
+      "platform": "greenhouse",
+      "config": {
+        "slug": "cloudsek"
+      },
+      "origin": "seed",
+      "status": "healthy",
+      "consecutive_failures": 0,
+      "last_success_ist": "2026-12-31 19:41 IST",
+      "last_error": ""
+    },
+    {
+      "id": "greenhouse:rubrik",
+      "company": "Rubrik",
+      "platform": "greenhouse",
+      "config": {
+        "slug": "rubrik"
+      },
+      "origin": "seed",
+      "status": "error",
+      "consecutive_failures": 1,
+      "last_error": "Invalid JSON from https://boards-api.greenhouse.io/v1/boards/rubrik/jobs?content=true: Unterminated string starting at: line 1 column 2958640 (char 2958639)"
+    },
+    {
+      "id": "ashby:1password",
+      "company": "1Password",
+      "platform": "ashby",
+      "config": {
+        "slug": "1password"
+      },
+      "origin": "seed",
+      "status": "blocked",
+      "consecutive_failures": 1,
+      "last_error": "robots.txt blocked or HTML wall on https://api.ashbyhq.com"
+    },
+    {
+      "id": "ashby:supabase",
+      "company": "Supabase",
+      "platform": "ashby",
+      "config": {
+        "slug": "supabase"
+      },
+      "origin": "seed",
+      "status": "blocked",
+      "consecutive_failures": 1,
+      "last_error": "robots.txt blocked or HTML wall on https://api.ashbyhq.com"
+    },
+    {
+      "id": "ashby:notion",
+      "company": "Notion",
+      "platform": "ashby",
+      "config": {
+        "slug": "notion"
+      },
+      "origin": "seed",
+      "status": "blocked",
+      "consecutive_failures": 1,
+      "last_error": "robots.txt blocked or HTML wall on https://api.ashbyhq.com"
+    },
+    {
+      "id": "workday:revvity",
+      "company": "Revvity",
+      "platform": "workday",
+      "config": {
+        "tenant": "revvity",
+        "pod": "wd103",
+        "site": "External"
+      },
+      "origin": "discovered",
+      "status": "empty",
+      "consecutive_failures": 0,
+      "discovered_at_ist": "2026-12-31 19:41 IST",
+      "last_success_ist": "2026-12-31 19:41 IST",
+      "last_error": ""
+    },
+    {
+      "id": "greenhouse:marinomanagementllc",
+      "company": "Marinomanagementllc",
+      "platform": "greenhouse",
+      "config": {
+        "slug": "marinomanagementllc"
+      },
+      "origin": "discovered",
+      "status": "empty",
+      "consecutive_failures": 0,
+      "discovered_at_ist": "2026-12-31 19:41 IST",
+      "last_success_ist": "2026-12-31 19:41 IST",
+      "last_error": ""
+    },
+    {
+      "id": "greenhouse:quantumspacellc",
+      "company": "Quantumspacellc",
+      "platform": "greenhouse",
+      "config": {
+        "slug": "quantumspacellc"
+      },
+      "origin": "discovered",
+      "status": "empty",
+      "consecutive_failures": 0,
+      "discovered_at_ist": "2026-12-31 19:41 IST",
+      "last_success_ist": "2026-12-31 19:42 IST",
+      "last_error": ""
+    },
+    {
+      "id": "greenhouse:muonspace",
+      "company": "Muonspace",
+      "platform": "greenhouse",
+      "config": {
+        "slug": "muonspace"
+      },
+      "origin": "discovered",
+      "status": "empty",
+      "consecutive_failures": 0,
+      "discovered_at_ist": "2026-12-31 19:41 IST",
+      "last_success_ist": "2026-12-31 19:42 IST",
+      "last_error": ""
+    },
+    {
+      "id": "greenhouse:msfcareers",
+      "company": "Msfcareers",
+      "platform": "greenhouse",
+      "config": {
+        "slug": "msfcareers"
+      },
+      "origin": "discovered",
+      "status": "empty",
+      "consecutive_failures": 0,
+      "discovered_at_ist": "2026-12-31 19:41 IST",
+      "last_success_ist": "2026-12-31 19:42 IST",
+      "last_error": ""
+    },
+    {
+      "id": "greenhouse:vast",
+      "company": "Vast",
+      "platform": "greenhouse",
+      "config": {
+        "slug": "vast"
+      },
+      "origin": "discovered",
+      "status": "empty",
+      "consecutive_failures": 0,
+      "discovered_at_ist": "2026-12-31 19:41 IST",
+      "last_success_ist": "2026-12-31 19:42 IST",
+      "last_error": ""
+    }
+  ]
+}
