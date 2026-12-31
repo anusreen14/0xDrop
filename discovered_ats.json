@@ -475,7 +475,182 @@
       "company": "Adyen",
       "origin": "discovered",
       "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "gusto",
+      "company": "Gusto",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "chime",
+      "company": "Chime",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "monzo",
+      "company": "Monzo",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "carta",
+      "company": "Carta",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "mercury",
+      "company": "Mercury",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "wise",
+      "company": "Wise",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "lithic",
+      "company": "Lithic",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "karat",
+      "company": "Karat",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "intercom",
+      "company": "Intercom",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "figma",
+      "company": "Figma",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "asana",
+      "company": "Asana",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "dropbox",
+      "company": "Dropbox",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "descript",
+      "company": "Descript",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "airtable",
+      "company": "Airtable",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "make",
+      "company": "Make",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "calendly",
+      "company": "Calendly",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "celonis",
+      "company": "Celonis",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "wolt",
+      "company": "Wolt",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "dataiku",
+      "company": "Dataiku",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "gocardless",
+      "company": "Gocardless",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cabify",
+      "company": "Cabify",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "algolia",
+      "company": "Algolia",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "n26",
+      "company": "N26",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "contentful",
+      "company": "Contentful",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "jetbrains",
+      "company": "Jetbrains",
+      "origin": "discovered",
+      "added_at": "2026-12-31T23:37:05Z"
     }
   ],
-  "updated_at": "2026-12-31T16:36:07Z"
+  "updated_at": "2026-12-31T23:37:05Z"
 }
