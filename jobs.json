@@ -1,18 +1,244 @@
 {
   "schema_version": 1,
-  "synced_at_utc": null,
-  "synced_at_ist": null,
+  "synced_at_utc": "2026-12-31T14:12:03.288005+00:00",
+  "synced_at_ist": "2026-12-31 19:42 IST",
   "stats": {
-    "total_jobs": 0,
-    "internships": 0,
+    "total_jobs": 4,
+    "internships": 4,
     "entry_level": 0,
-    "india_eligible": 0,
-    "registry_total": 5,
-    "healthy_feeds": 0,
-    "newly_discovered": 0,
+    "india_eligible": 4,
+    "registry_total": 11,
+    "healthy_feeds": 7,
+    "newly_discovered": 6,
     "pruned_feeds": 0
   },
-  "discovery_log": [],
-  "feed_health": [],
-  "jobs": []
+  "discovery_log": [
+    "Sync started at 2026-12-31 19:40 IST",
+    "GitHub discovery 'cybersecurity+intern+greenhouse+in:readme': checked 4 repos.",
+    "GitHub discovery 'infosec+internships+lever+OR+ashby+in:readme': checked 4 repos.",
+    "GitHub discovery 'security+internship+list+2026+in:readme': checked 4 repos.",
+    "Discarded candidate workday:proofpoint: HTTP 429 from proofpoint.wd5.myworkdayjobs.com",
+    "Discarded candidate workday:thales: HTTP 429 from thales.wd3.myworkdayjobs.com",
+    "Verified & added new ATS: workday:revvity",
+    "Discarded candidate workday:marvell: HTTP 429 from marvell.wd1.myworkdayjobs.com",
+    "Discarded candidate workday:talentmanagementsolution: HTTP 429 from talentmanagementsolution.wd3.myworkdayjobs.com",
+    "Discarded candidate workday:valeo: HTTP 429 from valeo.wd3.myworkdayjobs.com",
+    "Discarded candidate greenhouse:rocketlab: Invalid JSON from https://boards-api.greenhouse.io/v1/boards/rocketlab/jobs?content=true: Unterminated string starting at: line 1 column 2994961 (char 2994960)",
+    "Verified & added new ATS: greenhouse:marinomanagementllc",
+    "Verified & added new ATS: greenhouse:quantumspacellc",
+    "Verified & added new ATS: greenhouse:muonspace",
+    "Verified & added new ATS: greenhouse:msfcareers",
+    "Verified & added new ATS: greenhouse:vast",
+    "Sync completed at 2026-12-31 19:42 IST: 4 drops across 7/11 reachable feeds, +6 discovered, 0 pruned."
+  ],
+  "feed_health": [
+    {
+      "id": "greenhouse:cloudsek",
+      "company": "CloudSEK",
+      "platform": "greenhouse",
+      "origin": "seed",
+      "status": "healthy",
+      "matched_jobs": 4,
+      "failures": 0,
+      "board_url": "https://job-boards.greenhouse.io/cloudsek",
+      "note": "4 matching role(s)"
+    },
+    {
+      "id": "greenhouse:rubrik",
+      "company": "Rubrik",
+      "platform": "greenhouse",
+      "origin": "seed",
+      "status": "error",
+      "matched_jobs": 0,
+      "failures": 1,
+      "board_url": "https://job-boards.greenhouse.io/rubrik",
+      "note": "Invalid JSON from https://boards-api.greenhouse.io/v1/boards/rubrik/jobs?content=true: Unterminated string starting at: line 1 column 2958640 (char 2958639)"
+    },
+    {
+      "id": "ashby:1password",
+      "company": "1Password",
+      "platform": "ashby",
+      "origin": "seed",
+      "status": "blocked",
+      "matched_jobs": 0,
+      "failures": 1,
+      "board_url": "https://jobs.ashbyhq.com/1password",
+      "note": "robots.txt blocked or HTML wall on https://api.ashbyhq.com"
+    },
+    {
+      "id": "ashby:supabase",
+      "company": "Supabase",
+      "platform": "ashby",
+      "origin": "seed",
+      "status": "blocked",
+      "matched_jobs": 0,
+      "failures": 1,
+      "board_url": "https://jobs.ashbyhq.com/supabase",
+      "note": "robots.txt blocked or HTML wall on https://api.ashbyhq.com"
+    },
+    {
+      "id": "ashby:notion",
+      "company": "Notion",
+      "platform": "ashby",
+      "origin": "seed",
+      "status": "blocked",
+      "matched_jobs": 0,
+      "failures": 1,
+      "board_url": "https://jobs.ashbyhq.com/notion",
+      "note": "robots.txt blocked or HTML wall on https://api.ashbyhq.com"
+    },
+    {
+      "id": "workday:revvity",
+      "company": "Revvity",
+      "platform": "workday",
+      "origin": "discovered",
+      "status": "empty",
+      "matched_jobs": 0,
+      "failures": 0,
+      "board_url": "https://revvity.wd103.myworkdayjobs.com/External",
+      "note": "0 matching role(s)"
+    },
+    {
+      "id": "greenhouse:marinomanagementllc",
+      "company": "Marinomanagementllc",
+      "platform": "greenhouse",
+      "origin": "discovered",
+      "status": "empty",
+      "matched_jobs": 0,
+      "failures": 0,
+      "board_url": "https://job-boards.greenhouse.io/marinomanagementllc",
+      "note": "0 matching role(s)"
+    },
+    {
+      "id": "greenhouse:quantumspacellc",
+      "company": "Quantumspacellc",
+      "platform": "greenhouse",
+      "origin": "discovered",
+      "status": "empty",
+      "matched_jobs": 0,
+      "failures": 0,
+      "board_url": "https://job-boards.greenhouse.io/quantumspacellc",
+      "note": "0 matching role(s)"
+    },
+    {
+      "id": "greenhouse:muonspace",
+      "company": "Muonspace",
+      "platform": "greenhouse",
+      "origin": "discovered",
+      "status": "empty",
+      "matched_jobs": 0,
+      "failures": 0,
+      "board_url": "https://job-boards.greenhouse.io/muonspace",
+      "note": "0 matching role(s)"
+    },
+    {
+      "id": "greenhouse:msfcareers",
+      "company": "Msfcareers",
+      "platform": "greenhouse",
+      "origin": "discovered",
+      "status": "empty",
+      "matched_jobs": 0,
+      "failures": 0,
+      "board_url": "https://job-boards.greenhouse.io/msfcareers",
+      "note": "0 matching role(s)"
+    },
+    {
+      "id": "greenhouse:vast",
+      "company": "Vast",
+      "platform": "greenhouse",
+      "origin": "discovered",
+      "status": "empty",
+      "matched_jobs": 0,
+      "failures": 0,
+      "board_url": "https://job-boards.greenhouse.io/vast",
+      "note": "0 matching role(s)"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "d68e4722aa7d8c83",
+      "company": "CloudSEK",
+      "company_id": "greenhouse:cloudsek",
+      "platform": "greenhouse",
+      "title": "Security Researcher - Intern",
+      "level": "Internship",
+      "tracks": [
+        "SOC / Blue Team"
+      ],
+      "eligibility": "India",
+      "india_eligible": true,
+      "location": "Bengaluru, Karnataka, India | Bangalore Office",
+      "remote": false,
+      "employment_type": "Internship",
+      "posted_at": "2026-12-21T08:17:41+00:00",
+      "apply_url": "https://job-boards.greenhouse.io/cloudsek/jobs/6251277004",
+      "canonical_url": "job-boards.greenhouse.io/cloudsek/jobs/6251277004",
+      "board_url": "https://job-boards.greenhouse.io/cloudsek",
+      "snippet": "WHO ARE WE? We are a bunch of super enthusiastic, passionate, and highly driven people, working to achieve a common goal! We believe that work and the workplace should be joyful and always buzzing with energy! CloudSEK, one of India’s most trusted Cyber securi"
+    },
+    {
+      "id": "d852f28793a05e38",
+      "company": "CloudSEK",
+      "company_id": "greenhouse:cloudsek",
+      "platform": "greenhouse",
+      "title": "Customer Threat Advisor - Intern (Offensive)",
+      "level": "Internship",
+      "tracks": [
+        "SOC / Blue Team",
+        "Red Team / Pentest"
+      ],
+      "eligibility": "India",
+      "india_eligible": true,
+      "location": "Bengaluru, Karnataka, India | Bangalore Office",
+      "remote": false,
+      "employment_type": "Internship",
+      "posted_at": "2026-11-27T11:01:58+00:00",
+      "apply_url": "https://job-boards.greenhouse.io/cloudsek/jobs/6272366004",
+      "canonical_url": "job-boards.greenhouse.io/cloudsek/jobs/6272366004",
+      "board_url": "https://job-boards.greenhouse.io/cloudsek",
+      "snippet": "WHO ARE WE? We are a bunch of super enthusiastic, passionate, and highly driven people, working to achieve a common goal! We believe that work and the workplace should be joyful and always buzzing with energy! CloudSEK, one of India’s most trusted Cyber securi"
+    },
+    {
+      "id": "e22a22e1effa72f5",
+      "company": "CloudSEK",
+      "company_id": "greenhouse:cloudsek",
+      "platform": "greenhouse",
+      "title": "Product Specialist - Intern",
+      "level": "Internship",
+      "tracks": [
+        "SOC / Blue Team"
+      ],
+      "eligibility": "India",
+      "india_eligible": true,
+      "location": "Bengaluru, Karnataka, India | Bangalore Office",
+      "remote": false,
+      "employment_type": "Internship",
+      "posted_at": "2026-11-27T10:48:38+00:00",
+      "apply_url": "https://job-boards.greenhouse.io/cloudsek/jobs/6272361004",
+      "canonical_url": "job-boards.greenhouse.io/cloudsek/jobs/6272361004",
+      "board_url": "https://job-boards.greenhouse.io/cloudsek",
+      "snippet": "WHO ARE WE? We are a bunch of super enthusiastic, passionate, and highly driven people, working to achieve a common goal! We believe that work and the workplace should be joyful and always buzzing with energy! CloudSEK, one of India’s most trusted Cyber securi"
+    },
+    {
+      "id": "7c9e58fcda040dc1",
+      "company": "CloudSEK",
+      "company_id": "greenhouse:cloudsek",
+      "platform": "greenhouse",
+      "title": "Security Consultant Intern",
+      "level": "Internship",
+      "tracks": [
+        "SOC / Blue Team"
+      ],
+      "eligibility": "India",
+      "india_eligible": true,
+      "location": "Bengaluru, Karnataka, India | Bangalore Office",
+      "remote": false,
+      "employment_type": "Internship",
+      "posted_at": "2026-07-14T13:46:45+00:00",
+      "apply_url": "https://job-boards.greenhouse.io/cloudsek/jobs/6115382004",
+      "canonical_url": "job-boards.greenhouse.io/cloudsek/jobs/6115382004",
+      "board_url": "https://job-boards.greenhouse.io/cloudsek",
+      "snippet": "WHO ARE WE? We are a bunch of super enthusiastic, passionate, and highly driven people, working to achieve a common goal! We believe that work and the workplace should be joyful and always buzzing with energy! CloudSEK, one of India’s most trusted Cyber securi"
+    }
+  ]
 }
