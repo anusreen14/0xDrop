@@ -3,6 +3,102 @@
   "updated_at_ist": "2026-12-31 19:42 IST",
   "entries": [
     {
+      "ats": "ashby",
+      "slug": "notion",
+      "company": "Notion",
+      "origin": "seed"
+    },
+    {
+      "ats": "ashby",
+      "slug": "supabase",
+      "company": "Supabase",
+      "origin": "seed"
+    },
+    {
+      "ats": "ashby",
+      "slug": "1password",
+      "company": "1Password",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "toast",
+      "company": "Toast",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "purestorage",
+      "company": "Pure Storage",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "stripe",
+      "company": "Stripe",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "databricks",
+      "company": "Databricks",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "mongodb",
+      "company": "MongoDB",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "datadog",
+      "company": "Datadog",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cloudflare",
+      "company": "Cloudflare",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "bitwarden",
+      "company": "Bitwarden",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "elastic",
+      "company": "Elastic",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "okta",
+      "company": "Okta",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "zscaler",
+      "company": "Zscaler",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "rubrik",
+      "company": "Rubrik",
+      "origin": "seed"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cloudsek",
+      "company": "CloudSEK",
+      "origin": "seed"
+    },
+    {
       "id": "greenhouse:cloudsek",
       "company": "CloudSEK",
       "platform": "greenhouse",
@@ -204,7 +300,182 @@
       "company": "Codeforamerica",
       "origin": "discovered",
       "added_at": "2026-12-31T15:27:14Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "anthropic",
+      "company": "Anthropic",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "scaleai",
+      "company": "Scaleai",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "gleanwork",
+      "company": "Gleanwork",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "togetherai",
+      "company": "Togetherai",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cline",
+      "company": "Cline",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "gitlab",
+      "company": "Gitlab",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "tailscale",
+      "company": "Tailscale",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "grafanalabs",
+      "company": "Grafanalabs",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "vercel",
+      "company": "Vercel",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "launchdarkly",
+      "company": "Launchdarkly",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "circleci",
+      "company": "Circleci",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "sourcegraph91",
+      "company": "Sourcegraph91",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "braze",
+      "company": "Braze",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "klaviyo",
+      "company": "Klaviyo",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "twilio",
+      "company": "Twilio",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "fastly",
+      "company": "Fastly",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "pagerduty",
+      "company": "Pagerduty",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "mixpanel",
+      "company": "Mixpanel",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "newrelic",
+      "company": "Newrelic",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cockroachlabs",
+      "company": "Cockroachlabs",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "brex",
+      "company": "Brex",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "robinhood",
+      "company": "Robinhood",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "coinbase",
+      "company": "Coinbase",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "affirm",
+      "company": "Affirm",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "adyen",
+      "company": "Adyen",
+      "origin": "discovered",
+      "added_at": "2026-12-31T16:36:07Z"
     }
   ],
-  "updated_at": "2026-12-31T15:27:15Z"
+  "updated_at": "2026-12-31T16:36:07Z"
 }
