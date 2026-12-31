@@ -8,11 +8,11 @@
     :root {
       --bg:#0b0f14; --card:#121821; --card2:#0f141c; --line:#222c3a;
       --txt:#e6edf3; --muted:#8b9bb0; --cyan:#22d3ee; --green:#10b981;
-      --amber:#f59e0b; --violet:#a78bfa; --red:#f87171;
+      --amber:#f59e0b; --violet:#a78bfa;
     }
     * { box-sizing:border-box; }
     body { margin:0; font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--bg); color:var(--txt); }
-    .wrap { max-width:1160px; margin:0 auto; padding:20px 16px 56px; }
+    .wrap { max-width:1180px; margin:0 auto; padding:20px 16px 56px; }
     header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:16px; }
     h1 { margin:0; font-size:21px; letter-spacing:.3px; }
     h1 span { color:var(--cyan); }
@@ -28,12 +28,9 @@
     .btn-applied { border-color:#2a3748; color:var(--muted); }
     .btn-applied.on { border-color:var(--green); background:rgba(16,185,129,.14); color:#6ee7b7; }
 
-    .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:16px; }
-    .tab {
-      text-align:left; padding:12px 14px; border-radius:10px; border:1px solid var(--line);
-      background:var(--card); display:flex; flex-direction:column; gap:3px;
-    }
-    .tab strong { font-size:14px; color:var(--txt); }
+    .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:16px; }
+    .tab { text-align:left; padding:12px 13px; border-radius:10px; border:1px solid var(--line); background:var(--card); display:flex; flex-direction:column; gap:3px; }
+    .tab strong { font-size:13px; color:var(--txt); }
     .tab small { font-size:11px; color:var(--muted); }
     .tab.active { border-color:var(--cyan); background:#13202d; }
     .tab.active.lp { border-color:var(--green); background:#10221c; }
@@ -52,13 +49,13 @@
     .status-line { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:var(--muted); margin-bottom:12px; }
 
     .list { display:grid; gap:10px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:13px 14px; transition:border-color .15s; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:13px 14px; }
     .card.is-applied { border-color:rgba(16,185,129,.45); opacity:.82; }
-    .card.is-past { opacity:.76; }
+    .card.is-past { opacity:.74; }
     .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap; }
     .title { font-size:15px; font-weight:600; color:var(--txt); }
     .badges { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
-    .badge { font-size:10px; padding:2px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); letter-spacing:.3px; }
+    .badge { font-size:10px; padding:2px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
     .badge.new { border-color:var(--green); color:#6ee7b7; }
     .badge.past { border-color:#4b5563; color:#9ca3af; }
     .badge.lp { border-color:var(--green); color:#a7f3d0; }
@@ -71,8 +68,9 @@
     .snip { font-size:12px; color:#b6c3d2; margin:4px 0 8px; }
     .foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; padding-top:6px; border-top:1px solid #1b2430; }
     .foot-right { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .pager { display:flex; justify-content:center; margin-top:14px; }
 
-    details { margin-top:20px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    details { margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
     summary { cursor:pointer; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.7px; }
     table { width:100%; border-collapse:collapse; font-size:12px; margin-top:10px; }
     th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
@@ -98,31 +96,34 @@
     </header>
 
     <div class="tabs">
-      <button class="tab active lp" data-tab="launchpad" type="button">
+      <button class="tab active" data-tab="all" type="button">
+        <strong id="lblAll">All Open Jobs</strong>
+        <small>Every open role across ATS, Radar &amp; Google Jobs</small>
+      </button>
+      <button class="tab lp" data-tab="launchpad" type="button">
         <strong id="lblLaunchpad">3. Fresher Launchpad</strong>
         <small>Low-skill, IT support, research &amp; fastest-to-land roles</small>
       </button>
       <button class="tab" data-tab="ats" type="button">
         <strong id="lblAts">1. ATS Direct</strong>
-        <small>Official company portals (Greenhouse, Lever, Ashby &amp; more)</small>
+        <small>Official company portals (Greenhouse, Lever, Ashby, Workday…)</small>
       </button>
       <button class="tab" data-tab="radar" type="button">
         <strong id="lblRadar">2. Radar &amp; Google Jobs</strong>
-        <small>SerpApi Google Jobs, Himalayas, Jobicy, Remote OK, HN…</small>
+        <small>Google Jobs, Himalayas, Jobicy, Remote OK, The Muse, HN…</small>
       </button>
     </div>
 
-    <section id="launchersBox" class="panel hidden">
-      <h2>Live 1-Hour Launchers (Google Jobs &amp; LinkedIn — Free, No API Limits)</h2>
+    <section id="launchersBox" class="panel">
+      <h2>Live 1-Hour Launchers (Google Jobs &amp; LinkedIn)</h2>
       <div class="launchers">
         <a class="btn hot" target="_blank" rel="noopener" href="https://www.google.com/search?udm=8&q=cybersecurity+intern+OR+SOC+analyst+OR+IT+help+desk+fresher+India&tbs=qdr:h">Google Jobs · Past 1h</a>
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?udm=8&q=technical+support+L1+OR+research+intern+fresher+India&tbs=qdr:d">Google Jobs Support/Research · 24h</a>
         <a class="btn hot" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=cybersecurity%20intern%20OR%20help%20desk%20fresher&location=India&f_TPR=r3600">LinkedIn Jobs · Past 1h</a>
         <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=technical%20support%20OR%20manual%20QA%20fresher&location=India&f_TPR=r3600">LinkedIn Support/QA · 1h</a>
-        <a class="btn" target="_blank" rel="noopener" href='https://www.linkedin.com/search/results/content/?keywords=%22hiring%22%20(cybersecurity%20OR%20SOC%20OR%20%22help%20desk%22%20OR%20%22technical%20support%22)%20(intern%20OR%20fresher)&sortBy=%22date_posted%22&datePosted=%22past-24h%22'>LinkedIn Posts · Latest 24h</a>
+        <a class="btn" target="_blank" rel="noopener" href='https://www.linkedin.com/search/results/content/?keywords=%22hiring%22%20(cybersecurity%20OR%20SOC%20OR%20%22help%20desk%22%20OR%20%22technical%20support%22)%20(intern%20OR%20fresher)&sortBy=%22date_posted%22&datePosted=%22past-24h%22'>LinkedIn Posts · 24h</a>
         <a class="btn hot" target="_blank" rel="noopener" href="https://www.google.com/search?q=site:linkedin.com/posts+(cybersecurity+OR+SOC+OR+helpdesk+OR+research)+(intern+OR+fresher+OR+hiring)+India&tbs=qdr:h">Google Dork: LinkedIn Posts · 1h</a>
       </div>
-      <div class="sub" style="margin-top:8px;">Tip: open LinkedIn <strong>Past 1h</strong> links in an Incognito/logged-out window for strict 1-hour results.</div>
     </section>
 
     <div class="filters">
@@ -134,9 +135,9 @@
         <option value="research">Research / QA</option>
       </select>
       <select id="loc">
-        <option value="india_remote">India / Remote</option>
+        <option value="all">All Locations (India &amp; Remote first)</option>
+        <option value="india_remote">India / Remote only</option>
         <option value="india">India only</option>
-        <option value="all">All Global</option>
       </select>
       <select id="appFilter">
         <option value="all">All status</option>
@@ -144,16 +145,20 @@
         <option value="applied">Applied ✓</option>
       </select>
       <select id="src"><option value="">All sources</option></select>
+      <label style="font-size:12px;color:var(--muted);display:flex;gap:5px;align-items:center;">
+        <input id="hidePast" type="checkbox" checked /> Hide closed (PAST)
+      </label>
     </div>
 
     <div class="status-line">
       <span id="shownInfo">Showing 0 roles</span>
-      <span>Refresh: every 3 hours · Existing roles persist automatically</span>
+      <span>Refresh: every 3 hours · All previously found roles persist</span>
     </div>
 
     <div id="jobs" class="list"></div>
+    <div id="pager" class="pager hidden"><button id="loadMoreBtn" type="button">Load more jobs</button></div>
 
-    <details>
+    <details open>
       <summary>Source Health, Google Jobs Quota &amp; Discord Status</summary>
       <table>
         <thead><tr><th>Source</th><th>Matched</th><th>Status</th></tr></thead>
@@ -167,8 +172,9 @@
     let appliedMap = {};
     try { appliedMap = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { appliedMap = {}; }
 
-    let activeTab = "launchpad";
+    let activeTab = "all";
     let allJobs = [];
+    let pageLimit = 100;
 
     const saveApplied = () => {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(appliedMap)); } catch {}
@@ -190,16 +196,17 @@
       return n;
     };
 
-    function render() {
+    function render(resetLimit = true) {
+      if (resetLimit) pageLimit = 100;
       const q = document.getElementById("q").value.trim().toLowerCase();
       const cat = document.getElementById("cat").value;
       const loc = document.getElementById("loc").value;
       const appF = document.getElementById("appFilter").value;
       const src = document.getElementById("src").value;
-
-      document.getElementById("launchersBox").classList.toggle("hidden", activeTab !== "radar");
+      const hidePast = document.getElementById("hidePast").checked;
 
       const list = allJobs.filter(j => {
+        if (hidePast && j.active === false) return false;
         if (activeTab === "ats" && j.feed !== "ats") return false;
         if (activeTab === "radar" && j.feed !== "radar") return false;
         if (activeTab === "launchpad" && !j.launchpad) return false;
@@ -217,20 +224,30 @@
         return true;
       });
 
-      if (activeTab === "launchpad") {
-        list.sort((a, b) => (b.active - a.active) || (b.land_score - a.land_score) || String(b.first_seen).localeCompare(String(a.first_seen)));
-      }
+      list.sort((a, b) => {
+        const act = (b.active !== false) - (a.active !== false);
+        if (act) return act;
+        const ind = (!!b.is_india) - (!!a.is_india);
+        if (ind) return ind;
+        const rem = (!!b.is_remote) - (!!a.is_remote);
+        if (rem) return rem;
+        const sc = (Number(b.land_score) || 0) - (Number(a.land_score) || 0);
+        if (sc) return sc;
+        return String(b.first_seen || "").localeCompare(String(a.first_seen || ""));
+      });
 
-      document.getElementById("shownInfo").textContent = `Showing ${list.length} role(s) in this feed`;
+      const slice = list.slice(0, pageLimit);
+      document.getElementById("shownInfo").textContent = `Showing ${slice.length} of ${list.length} matching role(s)`;
+      document.getElementById("pager").classList.toggle("hidden", list.length <= pageLimit);
+
       const box = document.getElementById("jobs");
       box.replaceChildren();
-
-      if (!list.length) {
-        box.appendChild(el("div", "panel", "No matching roles for this filter yet. Try switching Location to 'All Global' or run the GitHub Action once."));
+      if (!slice.length) {
+        box.appendChild(el("div", "panel", "No matching roles yet — check the Source Health table below or run the GitHub Action once."));
         return;
       }
 
-      for (const j of list) {
+      for (const j of slice) {
         const isApp = !!appliedMap[j.id];
         const card = el("article", `card${isApp ? " is-applied" : ""}${j.active === false ? " is-past" : ""}`);
 
@@ -273,7 +290,7 @@
         const srcA = el("a", "", j.source_name || j.source);
         srcA.href = okUrl(j.source_url || j.url);
         srcA.target = "_blank";
-        srcA.rel = "noopener"; // Keep followed link for source attribution rules
+        srcA.rel = "noopener";
         srcWrap.appendChild(srcA);
         foot.appendChild(srcWrap);
 
@@ -284,7 +301,7 @@
           if (appliedMap[j.id]) delete appliedMap[j.id];
           else appliedMap[j.id] = new Date().toISOString();
           saveApplied();
-          render();
+          render(false);
         });
         right.appendChild(appBtn);
 
@@ -309,8 +326,9 @@
         const c = data.counts || {};
         const dtStr = data.updated_at ? new Date(data.updated_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + " IST" : "never";
         document.getElementById("syncInfo").textContent =
-          `Last sync: ${dtStr}  ·  ${c.total ?? allJobs.length} stored (${c.new_3h ?? 0} new <3h)`;
+          `Last sync: ${dtStr}  ·  ${c.total ?? allJobs.length} stored (${c.active ?? allJobs.length} open, ${c.new_3h ?? 0} new <3h)`;
 
+        document.getElementById("lblAll").textContent = `All Open Jobs (${c.active ?? allJobs.length})`;
         document.getElementById("lblLaunchpad").textContent = `3. Fresher Launchpad (${c.launchpad ?? allJobs.filter(x => x.launchpad).length})`;
         document.getElementById("lblAts").textContent = `1. ATS Direct (${c.ats ?? allJobs.filter(x => x.feed === "ats").length})`;
         document.getElementById("lblRadar").textContent = `2. Radar & Google Jobs (${c.radar ?? allJobs.filter(x => x.feed === "radar").length})`;
@@ -347,10 +365,14 @@
         render();
       });
     });
-    for (const id of ["q", "cat", "loc", "appFilter", "src"]) {
-      document.getElementById(id).addEventListener("input", render);
-      document.getElementById(id).addEventListener("change", render);
+    for (const id of ["q", "cat", "loc", "appFilter", "src", "hidePast"]) {
+      document.getElementById(id).addEventListener("input", () => render(true));
+      document.getElementById(id).addEventListener("change", () => render(true));
     }
+    document.getElementById("loadMoreBtn").addEventListener("click", () => {
+      pageLimit += 100;
+      render(false);
+    });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(appliedMap, null, 2)], { type: "application/json" });
@@ -368,7 +390,7 @@
         if (parsed && typeof parsed === "object") {
           appliedMap = { ...appliedMap, ...parsed };
           saveApplied();
-          render();
+          render(false);
         }
       } catch { alert("Invalid JSON file."); }
       e.target.value = "";

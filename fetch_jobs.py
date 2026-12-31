@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""0xDrop v2: Unified ATS + Radar + Google Jobs (SerpApi) + Fresher Launchpad + Discord alerts."""
+"""0xDrop v2.2: Full-open ATS + Workday + Radar + The Muse + Google Jobs (SerpApi) + Discord."""
 
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import hashlib
 import html
+import io
 import json
 import os
 import re
@@ -18,15 +20,26 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-USER_AGENT = "0xDrop-Radar/2.1 (+https://github.com/anusreen14/0xDrop)"
+USER_AGENT = "0xDrop-Radar/2.2 (+https://github.com/anusreen14/0xDrop)"
 SITE_URL = "https://anusreen14.github.io/0xDrop/"
 ATS_PATH = Path("discovered_ats.json")
 OUT_PATH = Path("jobs.json")
 
-# Fallback seed boards if discovered_ats.json is missing/empty
+# Verified public boards (mix of security, cloud/infra, and India/global hiring tech)
 SEED_BOARDS = [
     {"ats": "greenhouse", "slug": "cloudsek", "company": "CloudSEK", "origin": "seed"},
     {"ats": "greenhouse", "slug": "rubrik", "company": "Rubrik", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "zscaler", "company": "Zscaler", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "okta", "company": "Okta", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "elastic", "company": "Elastic", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "bitwarden", "company": "Bitwarden", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "cloudflare", "company": "Cloudflare", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "datadog", "company": "Datadog", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "mongodb", "company": "MongoDB", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "databricks", "company": "Databricks", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "stripe", "company": "Stripe", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "purestorage", "company": "Pure Storage", "origin": "seed"},
+    {"ats": "greenhouse", "slug": "toast", "company": "Toast", "origin": "seed"},
     {"ats": "ashby", "slug": "1password", "company": "1Password", "origin": "seed"},
     {"ats": "ashby", "slug": "supabase", "company": "Supabase", "origin": "seed"},
     {"ats": "ashby", "slug": "notion", "company": "Notion", "origin": "seed"},
@@ -36,100 +49,114 @@ SUPPORTED_ATS = {
     "greenhouse", "lever", "ashby", "smartrecruiters",
     "recruitee", "workable", "pinpoint", "breezy",
     "bamboohr", "rippling", "personio", "teamtailor",
+    "workday",
 }
 
-# Role matching regexes: Cybersecurity + Connected + IT Help Desk/Support + Research
+# Role regexes: Cybersecurity + Connected + IT Help Desk / Customer Support + Research / QA
 CYBER_RE = re.compile(
     r"\b("
     r"cyber\s?security|infosec|information\s+security|appsec|application\s+security|"
-    r"soc\s+analyst|security\s+operations|vapt|penetration\s+test\w*|pentest\w*|"
-    r"red\s+team|blue\s+team|purple\s+team|threat\s+(?:intel\w*|hunt\w*|analyst)|"
+    r"soc\b|security\s+operations|vapt|penetration\s+test\w*|pentest\w*|"
+    r"red\s+team|blue\s+team|purple\s+team|threat\s+(?:intel\w*|hunt\w*|analyst|research\w*)|"
     r"incident\s+response|vulnerability|devsecops|cloud\s+security|product\s+security|"
-    r"network\s+security|siem|soar|malware|digital\s+forensics|dfir|reverse\s+engineer\w*|"
-    r"iam\b|identity\s+and\s+access|grc\b|governance\s+risk|compliance\s+analyst|"
-    r"risk\s+analyst|privacy\s+analyst|trust\s*(?:&|and)\s*safety|fraud\s+analyst|"
-    r"security\s+(?:engineer|analyst|researcher|intern|associate|specialist|consultant|auditor|trainee|admin\w*)|"
-    r"mobile\s+security|web\s+security|api\s+security|zero\s+trust|bug\s+bounty|it\s+audit"
+    r"network\s+security|ai\s+security|data\s+security|siem|soar|malware|"
+    r"digital\s+forensics|dfir|reverse\s+engineer\w*|iam\b|identity\s+(?:and|&)\s+access|"
+    r"grc\b|governance\s+risk|compliance\s+analyst|risk\s+analyst|privacy\s+(?:analyst|engineer)|"
+    r"trust\s*(?:&|and)\s*safety|fraud\s+(?:analyst|specialist|associate)|it\s+audit|"
+    r"security\s+(?:engineer|analyst|researcher|intern|associate|specialist|consultant|auditor|trainee|admin\w*|operations|support)|"
+    r"mobile\s+security|web\s+security|api\s+security|zero\s+trust|bug\s+bounty|detection"
     r")\b",
     re.I,
 )
 SUPPORT_IT_RE = re.compile(
     r"\b("
     r"help\s?desk|service\s?desk|desktop\s+support|it\s+support|tech(?:nical)?\s+support|"
-    r"support\s+(?:engineer|analyst|specialist|associate|technician|intern|trainee)|"
-    r"application\s+support|product\s+support|customer\s+support\s+engineer|"
-    r"l1\s+(?:support|analyst|engineer|soc|noc)|tier\s*1\s+(?:support|analyst|help)|"
-    r"noc\s+(?:analyst|engineer|intern|trainee)|network\s+operations|"
-    r"it\s+(?:operations|technician|associate|assistant|intern|trainee|specialist|administrator)|"
-    r"system(?:s)?\s+support|end[\s-]user\s+(?:computing|support)|access\s+management\s+analyst|"
-    r"onboarding\s+(?:specialist|support)|technical\s+associate"
+    r"support\s+(?:engineer|analyst|specialist|associate|technician|intern|trainee|representative|agent)|"
+    r"customer\s+support(?:\s+(?:associate|specialist|representative|analyst|agent|engineer|intern|trainee))?|"
+    r"application\s+support|product\s+support|escalation\s+engineer|designated\s+support|"
+    r"client\s+support|platform\s+support|user\s+support|it\s+analyst|it\s+specialist|"
+    r"l1\b|tier\s*1\b|noc\s+(?:analyst|engineer|intern|trainee)|network\s+operations|"
+    r"it\s+(?:operations|technician|associate|assistant|intern|trainee|administrator|coordinator|engineer)|"
+    r"system(?:s)?\s+(?:support|administrator|analyst|engineer)|end[\s-]user\s+(?:computing|support)|"
+    r"access\s+management|onboarding\s+(?:specialist|support)|technical\s+associate|"
+    r"solutions?\s+(?:analyst|associate|support)|network\s+(?:engineer|analyst|associate|intern)"
     r")\b",
     re.I,
 )
 RESEARCH_RE = re.compile(
     r"\b("
-    r"research\s+(?:intern|assistant|associate|trainee|fellow|analyst)|"
+    r"research\s+(?:intern|assistant|associate|trainee|fellow|analyst|scientist)|"
     r"security\s+research\w*|threat\s+research\w*|vulnerability\s+research\w*|"
     r"malware\s+research\w*|cyber\s+research\w*|tech(?:nical)?\s+research\w*|"
-    r"ai\s+safety\s+(?:intern|research\w*|analyst)|qa\s+(?:intern|trainee|fresher|associate)|"
-    r"manual\s+(?:qa|tester|testing)|software\s+test(?:er|ing)?\s+(?:intern|trainee|fresher)|"
-    r"junior\s+qa|bug\s+triage|data\s+quality\s+(?:analyst|intern|associate)"
+    r"ai\s+safety|qa\b|quality\s+assurance|manual\s+(?:qa|tester|testing)|"
+    r"software\s+test(?:er|ing)?|test\s+(?:engineer|analyst|intern|trainee)|"
+    r"bug\s+triage|data\s+quality|sdet\s+intern|validation\s+(?:engineer|intern|analyst)"
     r")\b",
     re.I,
 )
+GENERIC_TECH_ENTRY_RE = re.compile(
+    r"\b(intern|internship|trainee|apprentice|fresher|new\s+grad|graduate|entry[\s-]level|"
+    r"junior|jr\.?|associate\s+(?:i\b|1\b|engineer|analyst|consultant)|engineer\s+i\b|analyst\s+i\b)\b",
+    re.I,
+)
 
-# Exclude physical/non-tech noise and senior-only postings
+# Exclusions (physical/non-tech noise & clearly senior/executive leadership titles)
 NOISE_RE = re.compile(
     r"\b("
     r"security\s+guard|security\s+officer|armed\s+security|physical\s+security|bouncer|"
     r"loss\s+prevention|social\s+security|securities\s+(?:trader|licensing)|"
     r"telecaller|cold\s+call\w*|door[\s-]to[\s-]door|driver|delivery\s+boy|warehouse|"
-    r"housekeeping|receptionist|nurse|chef|account\s+executive|business\s+development\s+manager"
+    r"housekeeping|receptionist|nurse|chef|pharmacist|dental|veterinar\w*|"
+    r"real\s+estate\s+agent|account\s+executive|business\s+development\s+manager"
     r")\b",
     re.I,
 )
 SENIOR_RE = re.compile(
     r"\b("
-    r"senior|sr\.?|staff|principal|lead|manager|director|vp\b|vice\s+president|"
-    r"head\s+of|architect|ciso|distinguished|iii\b|iv\b|team\s+lead|tech\s+lead|"
-    r"expert|specialist\s+[345]|l3\b|tier\s*3"
+    r"senior|sr\.?|staff|principal|director|vp\b|vice\s+president|head\s+of|"
+    r"ciso|chief\b|distinguished|iii\b|iv\b|architect|team\s+lead|tech\s+lead|"
+    r"engineering\s+manager|l3\b|tier\s*3|senior\s+manager"
     r")\b",
     re.I,
 )
-HIGH_EXP_RE = re.compile(
-    r"\b([3-9]|1[0-9])\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:relevant\s+|work\s+|industry\s+|professional\s+)?experience\b",
+VERY_HIGH_EXP_RE = re.compile(
+    r"\b([5-9]|1[0-9])\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:relevant\s+|work\s+|industry\s+|professional\s+)?experience\b",
     re.I,
 )
 
-# Fresher / low-skill / fast-to-land boosters
+# Boosters for Fresher Launchpad
 INTERN_RE = re.compile(r"\b(intern|internship|trainee|apprentice|co-?op|fellowship|student)\b", re.I)
 FRESHER_RE = re.compile(
     r"\b(fresher|entry[\s-]level|junior|jr\.?|new\s+grad|graduate|associate|no\s+experience|"
-    r"0\s*[-–to]+\s*[12]\s*(?:years?|yrs?)|l1\b|tier\s*1|analyst\s*i\b|engineer\s*i\b)\b",
+    r"0\s*[-–to]+\s*[123]\s*(?:years?|yrs?)|l1\b|tier\s*1|analyst\s*i\b|engineer\s*i\b|associate\s*i\b)\b",
     re.I,
 )
 TRAIN_RE = re.compile(
     r"\b(training\s+provided|will\s+train|on[\s-]the[\s-]job\s+training|paid\s+training|"
     r"no\s+prior\s+experience|freshers?\s+(?:welcome|can\s+apply|eligible)|open\s+to\s+freshers|"
-    r"basic\s+(?:computer|linux|networking|troubleshooting)|mentorship|boot\s?camp)\b",
+    r"basic\s+(?:computer|linux|networking|troubleshooting)|mentorship|boot\s?camp|entry[\s-]level)\b",
     re.I,
 )
 LIGHT_SKILL_RE = re.compile(
     r"\b(help\s?desk|service\s?desk|desktop\s+support|technical\s+support|tech\s+support|"
-    r"it\s+support|customer\s+support\s+engineer|l1\b|tier\s*1|noc\s+analyst|manual\s+qa|"
-    r"qa\s+trainee|research\s+(?:intern|assistant|trainee)|ticketing|password\s+reset|"
-    r"documentation|bug\s+triage|data\s+quality|trust\s*(?:&|and)\s*safety|it\s+assistant|"
-    r"security\s+intern|soc\s+intern|soc\s+trainee|junior\s+it)\b",
+    r"customer\s+support|it\s+support|l1\b|tier\s*1|noc\s+analyst|manual\s+qa|qa\s+trainee|"
+    r"research\s+(?:intern|assistant|trainee)|ticketing|password\s+reset|documentation|"
+    r"bug\s+triage|data\s+quality|trust\s*(?:&|and)\s*safety|it\s+assistant|"
+    r"security\s+intern|soc\s+intern|soc\s+trainee|junior\s+it|support\s+associate)\b",
     re.I,
 )
 INDIA_RE = re.compile(
-    r"\b(india|kochi|cochin|kerala|trivandrum|thiruvananthapuram|bengaluru|bangalore|"
-    r"hyderabad|chennai|pune|mumbai|noida|gurgaon|gurugram|delhi|ncr|kolkata|ahmedabad|coimbatore)\b",
+    r"\b(india|ind\b|kochi|cochin|kerala|trivandrum|thiruvananthapuram|bengaluru|bangalore|"
+    r"hyderabad|chennai|pune|mumbai|noida|gurgaon|gurugram|delhi|ncr|kolkata|ahmedabad|"
+    r"coimbatore|mohali|chandigarh|jaipur|indore|nagpur)\b",
     re.I,
 )
-REMOTE_RE = re.compile(r"\b(remote|work\s+from\s+home|wfh|worldwide|anywhere|global|apac|asia)\b", re.I)
+REMOTE_RE = re.compile(
+    r"\b(remote|work\s+from\s+home|wfh|worldwide|anywhere|global|apac|asia|telecommut\w*)\b",
+    re.I,
+)
 
-# Discovery URL regexes for GitHub README lists
+# Discovery regexes for README lists
 DISCOVERY_PATTERNS = [
     ("greenhouse", re.compile(r"https?://(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io/([a-zA-Z0-9_-]{2,60})")),
     ("lever", re.compile(r"https?://jobs\.(?:eu\.)?lever\.co/([a-zA-Z0-9_-]{2,60})")),
@@ -141,19 +168,29 @@ DISCOVERY_PATTERNS = [
     ("smartrecruiters", re.compile(r"https?://(?:jobs|careers)\.smartrecruiters\.com/([a-zA-Z0-9_-]{2,60})")),
 ]
 
-# Throttles and caps
+CSV_BOARD_KEYWORDS = re.compile(
+    r"(cyber|sec\b|security|infosec|cloud|net\b|network|soc|siem|threat|trust|privacy|"
+    r"auth|identity|vuln|vpn|firewall|sentinel|crowd|snyk|wiz|razorpay|postman|browserstack|"
+    r"freshworks|chargebee|swiggy|groww|cred|atlassian|twilio|gitlab|vercel|sentry|stripe|"
+    r"datadog|cloudflare|mongodb|elastic|okta|bitwarden|zscaler|rubrik|support|tech|data|ai)",
+    re.I,
+)
+
+# Budgets & rate-limit guards
 REMOTIVE_INTERVAL_SEC = 6 * 3600    # Remotive advises max ~4 req/day
-SERPAPI_MIN_INTERVAL_SEC = 4 * 3600 # ~6 calls/day = ~180/month
-SERPAPI_MONTHLY_CAP = 220           # Buffer under free 250/month tier
-NEW_WINDOW_SEC = 3.5 * 3600         # Highlights jobs found in latest 3-hour cycle
-MAX_STORED_JOBS = 1500              # Keeps repo lightweight long-term
-NEW_ALERT_FIRST_RUN_CAP = 10        # Prevents Discord flood on initial run
+SERPAPI_MIN_INTERVAL_SEC = 8 * 3600 # 1 query x 2 pages every 8h = ~180 calls/month
+SERPAPI_MONTHLY_CAP = 220           # Safety buffer under SerpApi free 250/month
+NEW_WINDOW_SEC = 3.5 * 3600
+MAX_STORED_JOBS = 3000
+MAX_ATS_POLL_PER_RUN = 90
+ATS_TIME_BUDGET_SEC = 480           # 8 min cap so GitHub Actions finishes comfortably
+NEW_ALERT_CAP = 10                  # Prevent Discord spam on big bootstrap syncs
 
 SERPAPI_QUERIES = [
-    ("cybersecurity intern OR SOC analyst fresher", "India"),
-    ("IT help desk OR technical support L1 fresher", "India"),
-    ("cybersecurity research intern OR VAPT trainee", "India"),
-    ("manual QA trainee OR IT support associate no experience", "India"),
+    ("cybersecurity intern OR SOC analyst OR IT security fresher", "India"),
+    ("IT help desk OR technical support OR L1 support fresher", "India"),
+    ("cybersecurity research intern OR VAPT trainee OR AppSec", "India"),
+    ("manual QA trainee OR junior IT associate OR customer support tech", "India"),
 ]
 
 
@@ -165,7 +202,7 @@ def iso_now() -> str:
     return utc_now().isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def clean_text(raw: Any, limit: int = 1400) -> str:
+def clean_text(raw: Any, limit: int = 2000) -> str:
     if not raw:
         return ""
     text = html.unescape(str(raw))
@@ -192,14 +229,20 @@ def make_id(company: str, title: str, url: str) -> str:
     return hashlib.sha1(base.encode("utf-8", errors="ignore")).hexdigest()[:16]
 
 
-def fetch_bytes(url: str, headers: dict[str, str] | None = None, timeout: int = 20) -> tuple[int, bytes]:
+def fetch_bytes(
+    url: str,
+    headers: dict[str, str] | None = None,
+    timeout: int = 20,
+    method: str = "GET",
+    body: bytes | None = None,
+) -> tuple[int, bytes]:
     hdrs = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json, application/xml, text/xml, text/plain, */*",
     }
     if headers:
         hdrs.update(headers)
-    req = urllib.request.Request(url, headers=hdrs)
+    req = urllib.request.Request(url, data=body, headers=hdrs, method=method)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.status, resp.read()
@@ -209,8 +252,19 @@ def fetch_bytes(url: str, headers: dict[str, str] | None = None, timeout: int = 
         return 0, b""
 
 
-def fetch_json(url: str, headers: dict[str, str] | None = None, timeout: int = 20) -> tuple[int, Any]:
-    st, data = fetch_bytes(url, headers=headers, timeout=timeout)
+def fetch_json(
+    url: str,
+    headers: dict[str, str] | None = None,
+    timeout: int = 20,
+    method: str = "GET",
+    json_body: dict[str, Any] | None = None,
+) -> tuple[int, Any]:
+    body = None
+    hdrs = dict(headers or {})
+    if json_body is not None:
+        body = json.dumps(json_body).encode("utf-8")
+        hdrs["Content-Type"] = "application/json"
+    st, data = fetch_bytes(url, headers=hdrs, timeout=timeout, method=method, body=body)
     if st != 200 or not data:
         return st, None
     try:
@@ -219,36 +273,40 @@ def fetch_json(url: str, headers: dict[str, str] | None = None, timeout: int = 2
         return st, None
 
 
-def classify(title: str, desc: str, location: str) -> dict[str, Any] | None:
+def classify(title: str, desc: str, location: str, allow_thin: bool = False) -> dict[str, Any] | None:
     t = title.strip()
     if not t or NOISE_RE.search(t) or SENIOR_RE.search(t):
         return None
 
-    desc_head = desc[:1800]
+    desc_head = desc[:2000]
     cat_cyber = bool(CYBER_RE.search(t))
     cat_support = bool(SUPPORT_IT_RE.search(t))
     cat_research = bool(RESEARCH_RE.search(t))
+    is_generic_entry = bool(GENERIC_TECH_ENTRY_RE.search(t))
 
-    # Fall back to description only if title has intern/fresher/junior/associate/analyst/engineer signal
+    # Description fallback so valid tech/security/support roles without exact title words pass
     if not (cat_cyber or cat_support or cat_research):
-        if INTERN_RE.search(t) or FRESHER_RE.search(t):
-            if CYBER_RE.search(desc_head[:900]):
+        if desc_head:
+            if CYBER_RE.search(desc_head[:1000]) and (is_generic_entry or re.search(r"\b(engineer|analyst|specialist|developer|consultant)\b", t, re.I)):
                 cat_cyber = True
-            elif SUPPORT_IT_RE.search(desc_head[:900]):
+            elif SUPPORT_IT_RE.search(desc_head[:1000]) and (is_generic_entry or re.search(r"\b(engineer|analyst|specialist|associate|representative|admin)\b", t, re.I)):
                 cat_support = True
-            elif RESEARCH_RE.search(desc_head[:900]):
+            elif RESEARCH_RE.search(desc_head[:1000]) and (is_generic_entry or re.search(r"\b(engineer|analyst|tester|research\w*)\b", t, re.I)):
                 cat_research = True
+        elif allow_thin and is_generic_entry:
+            cat_support = True  # Thin Workday list row for intern/trainee/fresher
+
         if not (cat_cyber or cat_support or cat_research):
             return None
 
-    # Exclude roles explicitly demanding 3+ years unless title explicitly says intern/trainee/fresher
     is_intern = bool(INTERN_RE.search(t))
     is_fresher_title = bool(FRESHER_RE.search(t))
-    has_high_exp = bool(HIGH_EXP_RE.search(desc_head))
-    if has_high_exp and not (is_intern or "fresher" in t.lower() or "trainee" in t.lower()):
+    very_high_exp = bool(VERY_HIGH_EXP_RE.search(desc_head))
+
+    # Only drop 5+ yr mandatory roles unless title explicitly says intern/trainee/fresher/junior
+    if very_high_exp and not (is_intern or is_fresher_title):
         return None
 
-    # Determine primary category
     if cat_cyber:
         category = "cyber"
     elif cat_research:
@@ -262,7 +320,6 @@ def classify(title: str, desc: str, location: str) -> dict[str, Any] | None:
     is_remote = bool(REMOTE_RE.search(loc_text))
     india_or_remote = is_india or is_remote
 
-    # Compute Launchpad score (easy-to-land, low-skill, fresher-friendly tech roles)
     score = 0
     reasons: list[str] = []
     if is_intern:
@@ -270,10 +327,10 @@ def classify(title: str, desc: str, location: str) -> dict[str, Any] | None:
         reasons.append("Intern / Trainee")
     if is_fresher_title:
         score += 30
-        reasons.append("Entry / 0–2 yr")
+        reasons.append("Entry / 0–3 yr")
     if TRAIN_RE.search(desc_head):
-        score += 25
-        reasons.append("Training Provided")
+        score += 20
+        reasons.append("Training / Entry")
     if LIGHT_SKILL_RE.search(f"{t} {desc_head[:500]}"):
         score += 25
         reasons.append("Low-Barrier / L1")
@@ -283,7 +340,7 @@ def classify(title: str, desc: str, location: str) -> dict[str, Any] | None:
     if cat_research:
         score += 15
         reasons.append("Research / QA")
-    if not has_high_exp and (is_intern or is_fresher_title or LIGHT_SKILL_RE.search(t)):
+    if not very_high_exp:
         score += 10
     if is_india:
         score += 20
@@ -293,7 +350,7 @@ def classify(title: str, desc: str, location: str) -> dict[str, Any] | None:
         reasons.append("Remote")
 
     score = min(100, score)
-    is_launchpad = score >= 45 or (is_intern and (cat_support or cat_research or cat_cyber))
+    is_launchpad = score >= 40 or is_intern or is_fresher_title or bool(LIGHT_SKILL_RE.search(t))
 
     return {
         "category": category,
@@ -321,23 +378,23 @@ def make_job(
     desc: str = "",
     salary: str = "",
     store_snippet: bool = True,
+    allow_thin: bool = False,
 ) -> dict[str, Any] | None:
     title_c = clean_text(title, 200)
     company_c = clean_text(company, 120) or "Unknown"
     loc_c = clean_text(location, 160) or "Unspecified"
-    desc_c = clean_text(desc, 2000)
+    desc_c = clean_text(desc, 2200)
     clean_u = safe_url(url)
     clean_su = safe_url(source_url) or clean_u
     if not title_c or not clean_u:
         return None
-    cls = classify(title_c, desc_c, loc_c)
+    cls = classify(title_c, desc_c, loc_c, allow_thin=allow_thin)
     if not cls:
         return None
-    # Remote OK attribution rule: do not store posting text
     snippet = desc_c[:220] if store_snippet else ""
     return {
         "id": make_id(company_c, title_c, clean_u),
-        "feed": feed,  # "ats" or "radar" (Launchpad is cross-feed via launchpad=True)
+        "feed": feed,
         "source": source,
         "source_name": source_name,
         "source_url": clean_su,
@@ -353,7 +410,6 @@ def make_job(
 
 
 def load_ats_registry() -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Load discovered_ats.json supporting legacy list or dict schemas without losing entries."""
     raw_doc: dict[str, Any] = {}
     entries: list[dict[str, Any]] = []
     if ATS_PATH.exists():
@@ -361,9 +417,9 @@ def load_ats_registry() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             loaded = json.loads(ATS_PATH.read_text(encoding="utf-8"))
             if isinstance(loaded, list):
                 entries = [x for x in loaded if isinstance(x, dict)]
-                raw_doc = {"boards": entries}
+                raw_doc = {"boards": entries, "_key": "boards"}
             elif isinstance(loaded, dict):
-                raw_doc = loaded
+                raw_doc = dict(loaded)
                 for key in ("boards", "companies", "entries", "ats"):
                     val = loaded.get(key)
                     if isinstance(val, list) and val:
@@ -372,9 +428,21 @@ def load_ats_registry() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                         break
         except Exception:
             raw_doc = {}
-    if not entries:
-        entries = list(SEED_BOARDS)
-        raw_doc = {"boards": entries, "_key": "boards"}
+
+    # Always merge SEED_BOARDS into registry so verified companies are never missing
+    seen = set()
+    for e in entries:
+        nb = normalize_board(e)
+        if nb:
+            seen.add((nb[0], nb[1].lower()))
+    for sb in SEED_BOARDS:
+        key = (sb["ats"], sb["slug"].lower())
+        if key not in seen:
+            entries.insert(0, dict(sb))
+            seen.add(key)
+
+    if "_key" not in raw_doc:
+        raw_doc["_key"] = "boards"
     return raw_doc, entries
 
 
@@ -389,20 +457,33 @@ def save_ats_registry(raw_doc: dict[str, Any], entries: list[dict[str, Any]]) ->
 
 def normalize_board(b: dict[str, Any]) -> tuple[str, str, str] | None:
     ats = str(b.get("ats") or b.get("provider") or b.get("platform") or "").lower().strip()
-    slug = str(b.get("slug") or b.get("token") or b.get("board") or "").strip()
-    company = str(b.get("company") or b.get("name") or slug).strip()
+    slug = str(b.get("slug") or b.get("token") or b.get("board") or b.get("url") or b.get("board_url") or "").strip()
+    company = str(b.get("company") or b.get("company_name") or b.get("name") or slug).strip()
     if not ats or not slug:
         return None
+    if ats == "workday":
+        ref = str(b.get("api_url") or b.get("board_url") or b.get("url") or slug).strip()
+        return ats, ref, company
     return ats, slug, company
 
 
-def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str, Any]]]:
-    """Return (ok, jobs). ok=True only when HTTP 200 succeeded."""
+def parse_workday_ref(ref: str) -> tuple[str, str, str] | None:
+    m = re.search(r"https?://([^./]+)\.(wd\d+)\.myworkdayjobs\.com/(?:wday/cxs/[^/]+/|([a-z]{2}-[A-Z]{2}/))?([^/?#]+)", ref, re.I)
+    if m:
+        return m.group(1), m.group(2), m.group(4)
+    parts = [p for p in re.split(r"[|/]", ref.strip()) if p]
+    if len(parts) == 3 and parts[1].lower().startswith("wd"):
+        return parts[0], parts[1].lower(), parts[2]
+    return None
+
+
+def poll_one_ats(ats: str, slug: str, company: str) -> tuple[int, list[dict[str, Any]]]:
+    """Return (http_status_like, jobs). 200 means succeeded; 429 signals backoff."""
     out: list[dict[str, Any]] = []
     if ats == "greenhouse":
         st, data = fetch_json(f"https://boards-api.greenhouse.io/v1/boards/{urllib.parse.quote(slug)}/jobs?content=true")
         if st != 200 or not isinstance(data, dict):
-            return False, []
+            return st, []
         for j in data.get("jobs") or []:
             loc = (j.get("location") or {}).get("name") if isinstance(j.get("location"), dict) else ""
             rec = make_job(
@@ -414,12 +495,12 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "lever":
         st, data = fetch_json(f"https://api.lever.co/v0/postings/{urllib.parse.quote(slug)}?mode=json")
         if st != 200 or not isinstance(data, list):
-            return False, []
+            return st, []
         for j in data:
             cats = j.get("categories") or {}
             loc = cats.get("location") if isinstance(cats, dict) else ""
@@ -434,12 +515,12 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "ashby":
         st, data = fetch_json(f"https://api.ashbyhq.com/posting-api/job-board/{urllib.parse.quote(slug)}")
         if st != 200 or not isinstance(data, dict):
-            return False, []
+            return st, []
         for j in data.get("jobs") or []:
             loc = j.get("location") or ""
             if j.get("isRemote"):
@@ -453,12 +534,12 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "smartrecruiters":
         st, data = fetch_json(f"https://api.smartrecruiters.com/v1/companies/{urllib.parse.quote(slug)}/postings?limit=100")
         if st != 200 or not isinstance(data, dict):
-            return False, []
+            return st, []
         for j in data.get("content") or []:
             loc_obj = j.get("location") or {}
             loc = ", ".join(str(x) for x in (loc_obj.get("city"), loc_obj.get("country")) if x)
@@ -470,16 +551,16 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
                 feed="ats", source=f"ats:smartrecruiters:{slug}", source_name=f"SmartRecruiters ({company})",
                 source_url=u, company=company, title=j.get("name") or "",
                 location=loc or "", url=u, posted=j.get("releasedDate") or "",
-                desc=(j.get("department") or {}).get("label") or "",
+                desc=(j.get("department") or {}).get("label") or "", allow_thin=True,
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "recruitee":
         st, data = fetch_json(f"https://{slug}.recruitee.com/api/offers/")
         if st != 200 or not isinstance(data, dict):
-            return False, []
+            return st, []
         for j in data.get("offers") or []:
             loc = j.get("location") or ("Remote" if j.get("remote") else "")
             rec = make_job(
@@ -491,12 +572,12 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "workable":
         st, data = fetch_json(f"https://apply.workable.com/api/v1/widget/accounts/{urllib.parse.quote(slug)}?details=true")
         if st != 200 or not isinstance(data, dict):
-            return False, []
+            return st, []
         for j in data.get("jobs") or []:
             loc = ", ".join(x for x in (j.get("city"), j.get("country")) if x) or ("Remote" if j.get("telecommuting") else "")
             rec = make_job(
@@ -508,12 +589,12 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "pinpoint":
         st, data = fetch_json(f"https://{slug}.pinpointhq.com/postings.json")
         if st != 200 or not isinstance(data, dict):
-            return False, []
+            return st, []
         for j in data.get("data") or []:
             loc = (j.get("location") or {}).get("name") if isinstance(j.get("location"), dict) else ""
             rec = make_job(
@@ -524,12 +605,12 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "breezy":
         st, data = fetch_json(f"https://{slug}.breezy.hr/json?verbose=true")
         if st != 200 or not isinstance(data, list):
-            return False, []
+            return st, []
         for j in data:
             loc_obj = j.get("location") or {}
             loc = loc_obj.get("name") if isinstance(loc_obj, dict) else str(loc_obj)
@@ -542,12 +623,12 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "bamboohr":
         st, data = fetch_json(f"https://{slug}.bamboohr.com/careers/list", headers={"Accept": "application/json"})
         if st != 200 or not isinstance(data, dict):
-            return False, []
+            return st, []
         for j in data.get("result") or []:
             jid = j.get("id")
             loc_obj = j.get("location") or {}
@@ -556,36 +637,36 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             rec = make_job(
                 feed="ats", source=f"ats:bamboohr:{slug}", source_name=f"BambooHR ({company})",
                 source_url=u, company=company, title=j.get("jobOpeningName") or "",
-                location=loc, url=u, desc=j.get("departmentLabel") or "",
+                location=loc, url=u, desc=j.get("departmentLabel") or "", allow_thin=True,
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "rippling":
         st, data = fetch_json(f"https://api.rippling.com/platform/api/ats/v1/board/{urllib.parse.quote(slug)}/jobs")
         if st != 200 or not isinstance(data, list):
-            return False, []
+            return st, []
         for j in data:
             loc = (j.get("workLocation") or {}).get("label") if isinstance(j.get("workLocation"), dict) else str(j.get("workLocation") or "")
             rec = make_job(
                 feed="ats", source=f"ats:rippling:{slug}", source_name=f"Rippling ({company})",
                 source_url=j.get("url") or f"https://ats.rippling.com/{slug}/jobs",
                 company=company, title=j.get("name") or "", location=loc,
-                url=j.get("url") or "",
+                url=j.get("url") or "", allow_thin=True,
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "personio":
         st, raw = fetch_bytes(f"https://{slug}.jobs.personio.de/xml?language=en")
         if st != 200 or not raw:
-            return False, []
+            return st, []
         try:
             root = ET.fromstring(raw)
         except Exception:
-            return False, []
+            return 0, []
         for pos in root.findall(".//position"):
             pid = pos.findtext("id") or ""
             u = f"https://{slug}.jobs.personio.de/job/{pid}" if pid else f"https://{slug}.jobs.personio.de"
@@ -598,16 +679,16 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
     if ats == "teamtailor":
         st, raw = fetch_bytes(f"https://{slug}.teamtailor.com/jobs.rss")
         if st != 200 or not raw:
-            return False, []
+            return st, []
         try:
             root = ET.fromstring(raw)
         except Exception:
-            return False, []
+            return 0, []
         for item in root.iter("item"):
             link = item.findtext("link") or ""
             rec = make_job(
@@ -619,13 +700,52 @@ def poll_one_ats(ats: str, slug: str, company: str) -> tuple[bool, list[dict[str
             )
             if rec:
                 out.append(rec)
-        return True, out
+        return 200, out
 
-    return False, []
+    if ats == "workday":
+        parsed = parse_workday_ref(slug)
+        if not parsed:
+            return 0, []
+        tenant, wd, site = parsed
+        api_url = f"https://{tenant}.{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs"
+        board_base = f"https://{tenant}.{wd}.myworkdayjobs.com/{site}"
+        offset = 0
+        total_reported = None
+        for page_i in range(10):  # max 200 postings per Workday board per run
+            st, data = fetch_json(
+                api_url,
+                method="POST",
+                json_body={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""},
+            )
+            if st != 200 or not isinstance(data, dict):
+                return (200 if page_i > 0 else st), out
+            if page_i == 0:
+                total_reported = int(data.get("total") or 0)
+            rows = data.get("jobPostings") or []
+            if not rows:
+                break
+            for j in rows:
+                ep = str(j.get("externalPath") or "")
+                jurl = f"https://{tenant}.{wd}.myworkdayjobs.com{ep}" if ep.startswith("/") else board_base
+                rec = make_job(
+                    feed="ats", source=f"ats:workday:{tenant}:{site}", source_name=f"Workday ({company})",
+                    source_url=board_base, company=company, title=j.get("title") or "",
+                    location=j.get("locationsText") or "", url=jurl,
+                    posted=j.get("postedOn") or "", desc="", allow_thin=True,
+                )
+                if rec:
+                    out.append(rec)
+            offset += 20
+            if total_reported and offset >= total_reported:
+                break
+            time.sleep(0.35)
+        return 200, out
+
+    return 0, []
 
 
-def discover_new_ats(existing_entries: list[dict[str, Any]], max_new: int = 8) -> tuple[list[dict[str, Any]], int]:
-    """Discover new public ATS boards from GitHub README internship lists."""
+def discover_new_ats(existing_entries: list[dict[str, Any]], max_new: int = 25) -> tuple[list[dict[str, Any]], int]:
+    """Pull verified ATS boards from awesome-direct-ats-companies, storesignalhq/ats-job-boards, and GitHub search."""
     known = set()
     for e in existing_entries:
         nb = normalize_board(e)
@@ -633,58 +753,107 @@ def discover_new_ats(existing_entries: list[dict[str, Any]], max_new: int = 8) -
             known.add((nb[0], nb[1].lower()))
 
     token = os.environ.get("GITHUB_TOKEN", "").strip()
-    hdrs = {"Accept": "application/vnd.github+json"}
+    gh_hdrs = {"Accept": "application/vnd.github+json"}
+    raw_hdrs = {"Accept": "application/vnd.github.raw+json"}
     if token:
-        hdrs["Authorization"] = f"Bearer {token}"
+        gh_hdrs["Authorization"] = f"Bearer {token}"
+        raw_hdrs["Authorization"] = f"Bearer {token}"
 
-    queries = [
-        "cybersecurity intern greenhouse in:readme",
-        "infosec internships lever OR ashby in:readme",
-        "IT support helpdesk intern greenhouse OR lever in:readme",
-    ]
-    candidates: list[tuple[str, str]] = []
+    candidates: list[tuple[str, str, str]] = []
     seen_cand: set[tuple[str, str]] = set()
-    for q in queries:
-        qs = urllib.parse.urlencode({"q": q, "sort": "updated", "per_page": 3})
-        st, data = fetch_json(f"https://api.github.com/search/repositories?{qs}", headers=hdrs)
-        if st != 200 or not isinstance(data, dict):
-            continue
-        for repo in data.get("items") or []:
-            full = repo.get("full_name") or ""
-            branch = repo.get("default_branch") or "main"
-            if not full:
-                continue
-            rs, raw = fetch_bytes(f"https://raw.githubusercontent.com/{full}/{branch}/README.md", timeout=12)
-            if rs != 200 or not raw:
-                continue
-            txt = raw.decode("utf-8", errors="ignore")
-            for ats, pat in DISCOVERY_PATTERNS:
-                for m in pat.finditer(txt):
-                    slug = m.group(1).strip("/.").lower()
-                    if slug in ("embed", "api", "jobs", "careers", "www", "apply", "app", "help"):
+
+    def add_cand(ats: str, slug: str, comp: str = "") -> None:
+        sl = slug.strip("/.").lower()
+        if not sl or sl in ("embed", "api", "jobs", "careers", "www", "apply", "app", "help", "search"):
+            return
+        if ats not in SUPPORTED_ATS or ats == "workday":
+            return
+        key = (ats, sl)
+        if key not in known and key not in seen_cand:
+            seen_cand.add(key)
+            candidates.append((ats, sl, comp or sl.replace("-", " ").title()))
+
+    # 1. Curated Cybersecurity/Cloud/Tech directory (zeroghostjobs/awesome-direct-ats-companies)
+    st_r, readme_bytes = fetch_bytes(
+        "https://api.github.com/repos/zeroghostjobs/awesome-direct-ats-companies/readme",
+        headers=raw_hdrs,
+        timeout=15,
+    )
+    if st_r == 200 and readme_bytes:
+        txt = readme_bytes.decode("utf-8", errors="ignore")
+        for ats, pat in DISCOVERY_PATTERNS:
+            for m in pat.finditer(txt):
+                add_cand(ats, m.group(1))
+
+    # 2. Open 31,647-board CSV (storesignalhq/ats-job-boards) filtered to security/tech/support names
+    st_m, repo_meta = fetch_json("https://api.github.com/repos/storesignalhq/ats-job-boards", headers=gh_hdrs, timeout=15)
+    if st_m == 200 and isinstance(repo_meta, dict) and len(candidates) < max_new * 3:
+        branch = repo_meta.get("default_branch") or "main"
+        st_c, csv_bytes = fetch_bytes(
+            f"https://raw.githubusercontent.com/storesignalhq/ats-job-boards/{branch}/boards.csv",
+            timeout=25,
+        )
+        if st_c == 200 and csv_bytes:
+            try:
+                reader = csv.DictReader(io.StringIO(csv_bytes.decode("utf-8", errors="ignore")))
+                for row in reader:
+                    ats = (row.get("ats") or "").strip().lower()
+                    if ats not in ("greenhouse", "lever", "ashby", "smartrecruiters", "recruitee", "pinpoint"):
                         continue
-                    key = (ats, slug)
-                    if key not in known and key not in seen_cand:
-                        seen_cand.add(key)
-                        candidates.append((ats, slug))
-        time.sleep(0.8)
+                    comp = (row.get("company_name") or "").strip()
+                    slug = (row.get("slug") or "").strip()
+                    try:
+                        open_n = int(row.get("open_jobs") or 0)
+                    except Exception:
+                        open_n = 0
+                    if open_n >= 5 and CSV_BOARD_KEYWORDS.search(f"{comp} {slug}"):
+                        add_cand(ats, slug, comp)
+                    if len(candidates) >= max_new * 4:
+                        break
+            except Exception:
+                pass
+
+    # 3. GitHub README search for fresh security / IT support internship lists
+    if len(candidates) < max_new * 2:
+        for q in (
+            "cybersecurity intern greenhouse in:readme",
+            "infosec internships lever OR ashby in:readme",
+            "IT support helpdesk intern greenhouse OR lever in:readme",
+        ):
+            qs = urllib.parse.urlencode({"q": q, "sort": "updated", "per_page": 3})
+            st, data = fetch_json(f"https://api.github.com/search/repositories?{qs}", headers=gh_hdrs)
+            if st != 200 or not isinstance(data, dict):
+                continue
+            for repo in data.get("items") or []:
+                full = repo.get("full_name") or ""
+                if not full:
+                    continue
+                rs, raw = fetch_bytes(
+                    f"https://api.github.com/repos/{full}/readme",
+                    headers=raw_hdrs,
+                    timeout=12,
+                )
+                if rs != 200 or not raw:
+                    continue
+                txt = raw.decode("utf-8", errors="ignore")
+                for ats, pat in DISCOVERY_PATTERNS:
+                    for m in pat.finditer(txt):
+                        add_cand(ats, m.group(1))
+            time.sleep(0.6)
 
     added = 0
-    for ats, slug in candidates[: max_new * 2]:
+    for ats, slug, comp in candidates[: max_new * 2]:
         if added >= max_new:
             break
-        ok, _ = poll_one_ats(ats, slug, slug.replace("-", " ").title())
-        if ok:
-            existing_entries.append({
-                "ats": ats,
-                "slug": slug,
-                "company": slug.replace("-", " ").title(),
-                "origin": "discovered",
-                "added_at": iso_now(),
-            })
-            known.add((ats, slug))
-            added += 1
-        time.sleep(0.6)
+        existing_entries.append({
+            "ats": ats,
+            "slug": slug,
+            "company": comp,
+            "origin": "discovered",
+            "added_at": iso_now(),
+        })
+        known.add((ats, slug))
+        added += 1
     return existing_entries, added
 
 
@@ -694,64 +863,94 @@ def fetch_himalayas() -> tuple[bool, list[dict[str, Any]], str]:
     out: list[dict[str, Any]] = []
     ok_any = False
     scanned = 0
-    for q in ("security", "help desk", "technical support", "research intern"):
-        qs = urllib.parse.urlencode({"q": q, "ai_training": "hide", "sort": "recent", "page": 1})
-        st, data = fetch_json(f"https://himalayas.app/jobs/api/search?{qs}", headers=hdrs)
-        if st == 429:
-            return ok_any, out, f"rate-limited (429, {scanned} scanned)"
-        if st != 200 or not isinstance(data, dict):
-            continue
-        ok_any = True
-        jobs = data.get("jobs") or []
-        scanned += len(jobs)
-        for j in jobs:
-            if not isinstance(j, dict):
-                continue
-            locs = j.get("locationRestrictions") or []
-            loc_str = ", ".join(str(x) for x in locs if x) if isinstance(locs, list) else str(locs)
-            sal = ""
-            if j.get("minSalary") or j.get("maxSalary"):
-                sal = f"{j.get('currency') or ''} {j.get('minSalary') or ''}-{j.get('maxSalary') or ''}".strip(" -")
-            rec = make_job(
-                feed="radar", source="himalayas", source_name="Himalayas",
-                source_url=j.get("guid") or "https://himalayas.app/jobs",
-                company=j.get("companyName") or "", title=j.get("title") or "",
-                location=loc_str or "Remote",
-                url=j.get("applicationLink") or j.get("guid") or "",
-                posted=str(j.get("pubDate") or ""),
-                desc=j.get("excerpt") or j.get("description") or "", salary=sal,
-            )
-            if rec:
-                out.append(rec)
-        time.sleep(1.0)
+    queries = ("cybersecurity", "security", "help desk", "technical support", "IT support", "QA", "research intern")
+    for q in queries:
+        for page in range(1, 5):  # Stop early when page returns no jobs
+            qs = urllib.parse.urlencode({"q": q, "ai_training": "hide", "sort": "recent", "page": page})
+            st, data = fetch_json(f"https://himalayas.app/jobs/api/search?{qs}", headers=hdrs)
+            if st == 429:
+                return ok_any, out, f"rate-limited (429, {scanned} scanned)"
+            if st != 200 or not isinstance(data, dict):
+                break
+            ok_any = True
+            jobs = data.get("jobs") or []
+            if not jobs:
+                break
+            scanned += len(jobs)
+            for j in jobs:
+                if not isinstance(j, dict):
+                    continue
+                locs = j.get("locationRestrictions") or []
+                loc_str = ", ".join(str(x) for x in locs if x) if isinstance(locs, list) else str(locs)
+                sal = ""
+                if j.get("minSalary") or j.get("maxSalary"):
+                    sal = f"{j.get('currency') or ''} {j.get('minSalary') or ''}-{j.get('maxSalary') or ''}".strip(" -")
+                rec = make_job(
+                    feed="radar", source="himalayas", source_name="Himalayas",
+                    source_url=j.get("guid") or "https://himalayas.app/jobs",
+                    company=j.get("companyName") or "", title=j.get("title") or "",
+                    location=loc_str or "Remote",
+                    url=j.get("applicationLink") or j.get("guid") or "",
+                    posted=str(j.get("pubDate") or ""),
+                    desc=j.get("excerpt") or j.get("description") or "", salary=sal,
+                )
+                if rec:
+                    out.append(rec)
+            time.sleep(0.6)
     return ok_any, out, f"ok ({scanned} scanned)" if ok_any else "unreachable"
 
 
 def fetch_jobicy() -> tuple[bool, list[dict[str, Any]], str]:
-    st, data = fetch_json("https://jobicy.com/api/v2/remote-jobs?count=100")
-    if st != 200 or not isinstance(data, dict):
-        return False, [], f"http {st}"
-    jobs = data.get("jobs") or []
     out: list[dict[str, Any]] = []
-    for j in jobs:
-        if not isinstance(j, dict):
-            continue
-        sal = ""
-        if j.get("annualSalaryMin") or j.get("annualSalaryMax") or j.get("salaryMin") or j.get("salaryMax"):
-            smin = j.get("annualSalaryMin") or j.get("salaryMin") or ""
-            smax = j.get("annualSalaryMax") or j.get("salaryMax") or ""
-            sal = f"{j.get('salaryCurrency') or ''} {smin}-{smax}".strip(" -")
-        rec = make_job(
-            feed="radar", source="jobicy", source_name="Jobicy",
-            source_url=j.get("url") or "https://jobicy.com",
-            company=j.get("companyName") or "", title=j.get("jobTitle") or "",
-            location=j.get("jobGeo") or "Remote", url=j.get("url") or "",
-            posted=j.get("pubDate") or "",
-            desc=j.get("jobDescription") or j.get("jobExcerpt") or "", salary=sal,
-        )
-        if rec:
-            out.append(rec)
-    return True, out, f"ok ({len(jobs)} scanned)"
+    ok_any = False
+    scanned = 0
+    # Pull targeted industries + entry/junior + broad feed with cursor pagination
+    slices = [
+        {"count": 100, "industry": "cybersecurity"},
+        {"count": 100, "industry": "technical-support"},
+        {"count": 100, "level": "entry-level,junior"},
+        {"count": 100},
+    ]
+    for base_params in slices:
+        cursor = None
+        for _ in range(3):
+            params = dict(base_params)
+            if cursor:
+                params["cursor"] = cursor
+            st, data = fetch_json("https://jobicy.com/api/v2/remote-jobs?" + urllib.parse.urlencode(params))
+            if st == 429:
+                return ok_any, out, f"rate-limited (429, {scanned} scanned)"
+            if st != 200 or not isinstance(data, dict):
+                break
+            ok_any = True
+            jobs = data.get("jobs") or []
+            if not jobs:
+                break
+            scanned += len(jobs)
+            for j in jobs:
+                if not isinstance(j, dict):
+                    continue
+                sal = ""
+                smin = j.get("annualSalaryMin") or j.get("salaryMin") or ""
+                smax = j.get("annualSalaryMax") or j.get("salaryMax") or ""
+                if smin or smax:
+                    sal = f"{j.get('salaryCurrency') or ''} {smin}-{smax}".strip(" -")
+                rec = make_job(
+                    feed="radar", source="jobicy", source_name="Jobicy",
+                    source_url=j.get("url") or "https://jobicy.com",
+                    company=j.get("companyName") or "", title=j.get("jobTitle") or "",
+                    location=j.get("jobGeo") or "Remote", url=j.get("url") or "",
+                    posted=j.get("pubDate") or "",
+                    desc=f"{j.get('jobIndustry') or ''} {j.get('jobLevel') or ''} {j.get('jobDescription') or j.get('jobExcerpt') or ''}",
+                    salary=sal,
+                )
+                if rec:
+                    out.append(rec)
+            cursor = data.get("nextCursor")
+            if not cursor:
+                break
+            time.sleep(0.5)
+    return ok_any, out, f"ok ({scanned} scanned)" if ok_any else "unreachable"
 
 
 def fetch_remoteok() -> tuple[bool, list[dict[str, Any]], str]:
@@ -761,7 +960,6 @@ def fetch_remoteok() -> tuple[bool, list[dict[str, Any]], str]:
     out: list[dict[str, Any]] = []
     scanned = 0
     for j in data:
-        # Index 0 is Remote OK's legal notice object
         if not isinstance(j, dict) or not j.get("position"):
             continue
         scanned += 1
@@ -812,7 +1010,7 @@ def fetch_arbeitnow() -> tuple[bool, list[dict[str, Any]], str]:
     out: list[dict[str, Any]] = []
     scanned = 0
     ok_any = False
-    for page in (1, 2):
+    for page in range(1, 7):
         st, data = fetch_json(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
         if st != 200 or not isinstance(data, dict):
             break
@@ -839,7 +1037,43 @@ def fetch_arbeitnow() -> tuple[bool, list[dict[str, Any]], str]:
             )
             if rec:
                 out.append(rec)
-        time.sleep(0.8)
+        time.sleep(0.5)
+    return ok_any, out, f"ok ({scanned} scanned)" if ok_any else "unreachable"
+
+
+def fetch_themuse() -> tuple[bool, list[dict[str, Any]], str]:
+    out: list[dict[str, Any]] = []
+    scanned = 0
+    ok_any = False
+    for page in range(1, 9):
+        st, data = fetch_json(f"https://www.themuse.com/api/public/jobs?page={page}")
+        if st != 200 or not isinstance(data, dict):
+            break
+        ok_any = True
+        rows = data.get("results") or []
+        if not rows:
+            break
+        scanned += len(rows)
+        for j in rows:
+            if not isinstance(j, dict):
+                continue
+            locs = [str(l.get("name") or "") for l in (j.get("locations") or []) if isinstance(l, dict)]
+            cats = " ".join(str(c.get("name") or "") for c in (j.get("categories") or []) if isinstance(c, dict))
+            lvls = " ".join(str(lv.get("name") or "") for lv in (j.get("levels") or []) if isinstance(lv, dict))
+            refs = j.get("refs") or {}
+            comp = (j.get("company") or {}).get("name") if isinstance(j.get("company"), dict) else ""
+            rec = make_job(
+                feed="radar", source="themuse", source_name="The Muse",
+                source_url=refs.get("landing_page") or "https://www.themuse.com/jobs",
+                company=comp or "", title=j.get("name") or "",
+                location=", ".join(x for x in locs if x) or "Unspecified",
+                url=refs.get("landing_page") or "",
+                posted=j.get("publication_date") or "",
+                desc=f"{cats} {lvls} {j.get('contents') or ''}",
+            )
+            if rec:
+                out.append(rec)
+        time.sleep(0.4)
     return ok_any, out, f"ok ({scanned} scanned)" if ok_any else "unreachable"
 
 
@@ -878,7 +1112,7 @@ def fetch_remotive_throttled(meta: dict[str, Any]) -> tuple[bool, list[dict[str,
     if last_ts and (now_ts - last_ts) < REMOTIVE_INTERVAL_SEC:
         mins = int((REMOTIVE_INTERVAL_SEC - (now_ts - last_ts)) // 60)
         return False, [], f"throttled (next fetch in {mins}m)", last_ts
-    st, data = fetch_json("https://remotive.com/api/remote-jobs?limit=100")
+    st, data = fetch_json("https://remotive.com/api/remote-jobs")
     if st != 200 or not isinstance(data, dict):
         return False, [], f"http {st}", last_ts
     jobs = data.get("jobs") or []
@@ -917,8 +1151,8 @@ def fetch_hn_hiring() -> tuple[bool, list[dict[str, Any]], str]:
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
     scanned = 0
-    for kw in ("security", "support", "helpdesk", "research intern"):
-        qc = urllib.parse.urlencode({"query": kw, "tags": f"comment,story_{sid}", "hitsPerPage": 35})
+    for kw in ("security", "SOC", "support", "helpdesk", "intern", "junior", "QA", "research"):
+        qc = urllib.parse.urlencode({"query": kw, "tags": f"comment,story_{sid}", "hitsPerPage": 40})
         cs, cd = fetch_json(f"https://hn.algolia.com/api/v1/search_by_date?{qc}")
         if cs != 200 or not isinstance(cd, dict):
             continue
@@ -945,11 +1179,14 @@ def fetch_hn_hiring() -> tuple[bool, list[dict[str, Any]], str]:
             )
             if rec:
                 out.append(rec)
-        time.sleep(0.4)
+        time.sleep(0.35)
     return True, out, f"ok ({scanned} comments scanned)"
 
 
-def fetch_serpapi_google_jobs(meta: dict[str, Any]) -> tuple[bool, list[dict[str, Any]], str, dict[str, Any]]:
+def fetch_serpapi_google_jobs(
+    meta: dict[str, Any],
+    existing_gj_count: int,
+) -> tuple[bool, list[dict[str, Any]], str, dict[str, Any]]:
     api_key = os.environ.get("SERPAPI_KEY", "").strip()
     month = utc_now().strftime("%Y-%m")
     state = {
@@ -962,47 +1199,72 @@ def fetch_serpapi_google_jobs(meta: dict[str, Any]) -> tuple[bool, list[dict[str
         return False, [], "skipped (no SERPAPI_KEY secret)", state
     if state["serpapi_calls_month"] >= SERPAPI_MONTHLY_CAP:
         return False, [], f"quota-capped ({state['serpapi_calls_month']}/{SERPAPI_MONTHLY_CAP})", state
-    if state["serpapi_last_fetch"] and (time.time() - state["serpapi_last_fetch"]) < SERPAPI_MIN_INTERVAL_SEC:
+
+    # Bootstrap once across all 4 queries if fewer than 20 Google Jobs are stored yet
+    bootstrap = existing_gj_count < 20 and state["serpapi_calls_month"] < 16
+    if not bootstrap and state["serpapi_last_fetch"] and (time.time() - state["serpapi_last_fetch"]) < SERPAPI_MIN_INTERVAL_SEC:
         mins = int((SERPAPI_MIN_INTERVAL_SEC - (time.time() - state["serpapi_last_fetch"])) // 60)
-        return False, [], f"throttled (next call in {mins}m; {state['serpapi_calls_month']}/{SERPAPI_MONTHLY_CAP} mo)", state
+        return False, [], f"throttled (next in {mins}m; {state['serpapi_calls_month']}/{SERPAPI_MONTHLY_CAP} mo)", state
 
-    q_idx = state["serpapi_q_idx"] % len(SERPAPI_QUERIES)
-    q_text, q_loc = SERPAPI_QUERIES[q_idx]
-    params = urllib.parse.urlencode({
-        "engine": "google_jobs",
-        "q": q_text,
-        "location": q_loc,
-        "hl": "en",
-        "gl": "in",
-        "chips": "date_posted:week",
-        "api_key": api_key,
-    })
-    st, data = fetch_json(f"https://serpapi.com/search.json?{params}", timeout=25)
-    state["serpapi_last_fetch"] = time.time()
-    if st != 200 or not isinstance(data, dict) or data.get("error"):
-        err = f"http {st}" if st != 200 else str(data.get("error") or "api error")[:60]
-        return False, [], f"error: {err}", state
-
-    state["serpapi_calls_month"] += 1
-    state["serpapi_q_idx"] = (q_idx + 1) % len(SERPAPI_QUERIES)
+    queries_to_run = len(SERPAPI_QUERIES) if bootstrap else 1
+    max_pages = 2
     out: list[dict[str, Any]] = []
-    for j in data.get("jobs_results") or []:
-        if not isinstance(j, dict):
-            continue
-        opts = j.get("apply_options") or []
-        apply_u = opts[0].get("link") if opts and isinstance(opts[0], dict) else (j.get("share_link") or "")
-        ext = j.get("detected_extensions") or {}
-        rec = make_job(
-            feed="radar", source="google_jobs", source_name="Google Jobs (SerpApi)",
-            source_url=j.get("share_link") or apply_u,
-            company=j.get("company_name") or "", title=j.get("title") or "",
-            location=j.get("location") or q_loc, url=apply_u,
-            posted=ext.get("posted_at") or "", desc=j.get("description") or "",
-            salary=ext.get("salary") or "",
-        )
-        if rec:
-            out.append(rec)
-    return True, out, f"ok q#{q_idx + 1} ({state['serpapi_calls_month']}/{SERPAPI_MONTHLY_CAP} mo)", state
+    ok_any = False
+    last_err = ""
+
+    for _ in range(queries_to_run):
+        if state["serpapi_calls_month"] >= SERPAPI_MONTHLY_CAP:
+            break
+        q_idx = state["serpapi_q_idx"] % len(SERPAPI_QUERIES)
+        q_text, q_loc = SERPAPI_QUERIES[q_idx]
+        next_token = None
+        for _p in range(max_pages):
+            if state["serpapi_calls_month"] >= SERPAPI_MONTHLY_CAP:
+                break
+            params: dict[str, str] = {
+                "engine": "google_jobs",
+                "q": q_text,
+                "location": q_loc,
+                "hl": "en",
+                "gl": "in",
+                "api_key": api_key,
+            }
+            if next_token:
+                params["next_page_token"] = next_token
+            # Note: deprecated `chips` and `ltype` intentionally omitted to return all open jobs
+            st, data = fetch_json("https://serpapi.com/search.json?" + urllib.parse.urlencode(params), timeout=25)
+            state["serpapi_last_fetch"] = time.time()
+            if st != 200 or not isinstance(data, dict) or data.get("error"):
+                last_err = f"http {st}" if st != 200 else str(data.get("error") or "api error")[:60]
+                break
+            state["serpapi_calls_month"] += 1
+            ok_any = True
+            for j in data.get("jobs_results") or []:
+                if not isinstance(j, dict):
+                    continue
+                opts = j.get("apply_options") or []
+                apply_u = opts[0].get("link") if opts and isinstance(opts[0], dict) else (j.get("share_link") or "")
+                ext = j.get("detected_extensions") or {}
+                rec = make_job(
+                    feed="radar", source="google_jobs", source_name="Google Jobs (SerpApi)",
+                    source_url=j.get("share_link") or apply_u,
+                    company=j.get("company_name") or "", title=j.get("title") or "",
+                    location=j.get("location") or q_loc, url=apply_u,
+                    posted=ext.get("posted_at") or "", desc=j.get("description") or "",
+                    salary=ext.get("salary") or "",
+                )
+                if rec:
+                    out.append(rec)
+            next_token = (data.get("serpapi_pagination") or {}).get("next_page_token")
+            if not next_token:
+                break
+            time.sleep(0.5)
+        state["serpapi_q_idx"] = (q_idx + 1) % len(SERPAPI_QUERIES)
+
+    if ok_any:
+        mode = "bootstrap" if bootstrap else "rotated"
+        return True, out, f"ok {mode} ({state['serpapi_calls_month']}/{SERPAPI_MONTHLY_CAP} mo)", state
+    return False, [], f"error: {last_err or 'no results'}", state
 
 
 def post_discord(webhook_url: str, payload: dict[str, Any]) -> int:
@@ -1052,43 +1314,79 @@ def send_discord_alerts(new_jobs: list[dict[str, Any]], test_ping: bool = False)
     if not new_jobs:
         return "no new jobs to alert"
 
-    # Sort best Launchpad + India/Remote jobs first; cap total embeds per run
     ranked = sorted(
         new_jobs,
         key=lambda x: (x.get("india_or_remote", False), x.get("launchpad", False), x.get("land_score", 0)),
         reverse=True,
     )
-    to_send = ranked[:20]
-    sent_chunks = 0
-    for i in range(0, len(to_send), 10):
-        chunk = to_send[i : i + 10]
-        embeds = []
-        total_chars = 0
-        for j in chunk:
-            color = 0x10B981 if j.get("launchpad") else (0x22D3EE if j.get("feed") == "ats" else 0xF59E0B)
-            tag_parts = [j.get("category", "").replace("_", " ").upper()]
-            if j.get("launchpad"):
-                tag_parts.append(f"LAUNCHPAD {j.get('land_score', 0)}")
-            if j.get("is_india"):
-                tag_parts.append("INDIA")
-            elif j.get("is_remote"):
-                tag_parts.append("REMOTE")
-            title = f"{j['title']} — {j['company']}"[:250]
-            desc = f"**{j['location']}** · {' · '.join(tag_parts)}\nSource: {j['source_name']}"[:400]
-            if total_chars + len(title) + len(desc) > 5400:
-                break
-            total_chars += len(title) + len(desc)
-            embeds.append({"title": title, "url": j["url"], "description": desc, "color": color})
-        header = (
-            f"**0xDrop Sync:** {len(new_jobs)} new role(s) found · [Open Dashboard]({SITE_URL})"
-            if i == 0 else ""
-        )
-        st = post_discord(webhook, {"username": "0xDrop Radar", "content": header, "embeds": embeds})
-        if st == 404:
-            return "webhook returned 404 (stopped to avoid invalid-request ban)"
-        sent_chunks += 1
-        time.sleep(1.2)
-    return f"sent {min(len(new_jobs), 20)} alerts in {sent_chunks} msg(s)"
+    to_send = ranked[:NEW_ALERT_CAP]
+    embeds = []
+    total_chars = 0
+    for j in to_send:
+        color = 0x10B981 if j.get("launchpad") else (0x22D3EE if j.get("feed") == "ats" else 0xF59E0B)
+        tag_parts = [str(j.get("category") or "").replace("_", " ").upper()]
+        if j.get("launchpad"):
+            tag_parts.append(f"LAUNCHPAD {j.get('land_score', 0)}")
+        if j.get("is_india"):
+            tag_parts.append("INDIA")
+        elif j.get("is_remote"):
+            tag_parts.append("REMOTE")
+        title = f"{j['title']} — {j['company']}"[:250]
+        desc = f"**{j['location']}** · {' · '.join(tag_parts)}\nSource: {j['source_name']}"[:400]
+        if total_chars + len(title) + len(desc) > 5400:
+            break
+        total_chars += len(title) + len(desc)
+        embeds.append({"title": title, "url": j["url"], "description": desc, "color": color})
+
+    extra_note = f" (showing top {len(embeds)})" if len(new_jobs) > len(embeds) else ""
+    header = f"**0xDrop Sync:** {len(new_jobs)} new open role(s){extra_note} · [Open Dashboard]({SITE_URL})"
+    st = post_discord(webhook, {"username": "0xDrop Radar", "content": header, "embeds": embeds})
+    if st == 404:
+        return "webhook returned 404 (stopped)"
+    return f"sent {len(embeds)}/{len(new_jobs)} alerts (http {st})"
+
+
+def backfill_legacy_job(pj: dict[str, Any], now_iso: str) -> dict[str, Any] | None:
+    """Upgrade any v1 jobs already inside jobs.json so none vanish from the v2 dashboard."""
+    title = clean_text(pj.get("title") or pj.get("role") or "", 200)
+    url = safe_url(pj.get("url") or pj.get("apply_url") or pj.get("link") or "")
+    company = clean_text(pj.get("company") or pj.get("org") or "Unknown", 120)
+    loc = clean_text(pj.get("location") or "Unspecified", 160)
+    if not title or not url:
+        return None
+    jid = pj.get("id") or make_id(company, title, url)
+    src = str(pj.get("source") or pj.get("ats") or "legacy").strip()
+    feed = pj.get("feed")
+    if feed not in ("ats", "radar"):
+        radar_prefixes = ("himalayas", "jobicy", "remoteok", "workingnomads", "arbeitnow", "themuse", "weworkremotely", "remotive", "hackernews", "google_jobs")
+        feed = "radar" if src.startswith(radar_prefixes) else "ats"
+    cls = classify(title, str(pj.get("snippet") or pj.get("description") or ""), loc, allow_thin=True)
+    return {
+        "id": jid,
+        "feed": feed,
+        "source": src,
+        "source_name": pj.get("source_name") or src,
+        "source_url": safe_url(pj.get("source_url") or url) or url,
+        "company": company,
+        "title": title,
+        "location": loc,
+        "url": url,
+        "posted": str(pj.get("posted") or pj.get("posted_at") or "")[:40],
+        "salary": clean_text(pj.get("salary") or "", 80),
+        "snippet": "" if src == "remoteok" else clean_text(pj.get("snippet") or "", 220),
+        "category": pj.get("category") or (cls["category"] if cls else "cyber"),
+        "tier": pj.get("tier") or (cls["tier"] if cls else "early"),
+        "is_india": bool(pj.get("is_india")) if "is_india" in pj else bool(INDIA_RE.search(f"{loc} {title}")),
+        "is_remote": bool(pj.get("is_remote")) if "is_remote" in pj else bool(REMOTE_RE.search(f"{loc} {title}")),
+        "india_or_remote": bool(pj.get("india_or_remote")) if "india_or_remote" in pj else bool(INDIA_RE.search(f"{loc} {title}") or REMOTE_RE.search(f"{loc} {title}")),
+        "launchpad": bool(pj.get("launchpad")) if "launchpad" in pj else (cls["launchpad"] if cls else False),
+        "land_score": int(pj.get("land_score")) if "land_score" in pj else (cls["land_score"] if cls else 25),
+        "reasons": pj.get("reasons") if isinstance(pj.get("reasons"), list) else (cls["reasons"] if cls else []),
+        "first_seen": pj.get("first_seen") or now_iso,
+        "last_seen": pj.get("last_seen") or now_iso,
+        "missed_runs": int(pj.get("missed_runs") or 0),
+        "active": bool(pj.get("active", True)),
+    }
 
 
 def load_previous() -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -1111,45 +1409,60 @@ def main() -> None:
     parser.add_argument("--test-discord", action="store_true")
     args = parser.parse_args()
 
-    prev_jobs, prev_meta = load_previous()
-    first_run = len(prev_jobs) == 0
+    now_dt = utc_now()
+    now_iso = iso_now()
+
+    prev_raw, prev_meta = load_previous()
     prev_by_id: dict[str, dict[str, Any]] = {}
-    for pj in prev_jobs:
-        jid = pj.get("id")
-        if jid:
-            prev_by_id[jid] = pj
+    for raw_j in prev_raw:
+        upgraded = backfill_legacy_job(raw_j, now_iso)
+        if upgraded:
+            prev_by_id[upgraded["id"]] = upgraded
+
+    existing_gj_count = sum(1 for x in prev_by_id.values() if x.get("source") == "google_jobs")
 
     raw_ats_doc, ats_entries = load_ats_registry()
     discovered_added = 0
     if not args.no_discovery:
-        ats_entries, discovered_added = discover_new_ats(ats_entries, max_new=8)
+        ats_entries, discovered_added = discover_new_ats(ats_entries, max_new=25)
     save_ats_registry(raw_ats_doc, ats_entries)
 
     health: dict[str, dict[str, Any]] = {}
     ok_sources: set[str] = set()
     fresh_hits: list[dict[str, Any]] = []
 
-    # 1. Poll ATS registry
-    ats_ok_count = 0
-    ats_job_count = 0
-    for entry in ats_entries:
+    # 1. Poll ATS registry (seed boards first, capped by count & time budget)
+    ordered_entries = sorted(ats_entries, key=lambda e: 0 if e.get("origin") == "seed" else 1)
+    ats_ok = 0
+    ats_jobs = 0
+    ats_t0 = time.time()
+    rate_limited_providers: set[str] = set()
+    polled = 0
+    for entry in ordered_entries[:MAX_ATS_POLL_PER_RUN]:
+        if time.time() - ats_t0 > ATS_TIME_BUDGET_SEC:
+            break
         nb = normalize_board(entry)
         if not nb:
             continue
         ats, slug, company = nb
-        if ats not in SUPPORTED_ATS:
+        if ats not in SUPPORTED_ATS or ats in rate_limited_providers:
             continue
-        ok, jobs = poll_one_ats(ats, slug, company)
-        src_id = f"ats:{ats}:{slug}"
-        if ok:
-            ok_sources.add(src_id)
-            ats_ok_count += 1
-            ats_job_count += len(jobs)
+        polled += 1
+        st, jobs = poll_one_ats(ats, slug, company)
+        if st == 429:
+            rate_limited_providers.add(ats)
+            continue
+        if st == 200:
+            src_id = f"ats:{ats}:{slug}" if ats != "workday" else (jobs[0]["source"] if jobs else "")
+            if src_id:
+                ok_sources.add(src_id)
+            ats_ok += 1
+            ats_jobs += len(jobs)
             fresh_hits.extend(jobs)
-        time.sleep(0.35)
+        time.sleep(0.9 if ats == "workable" else 0.25)
     health["ats_boards"] = {
-        "count": ats_job_count,
-        "status": f"ok ({ats_ok_count}/{len(ats_entries)} boards live, +{discovered_added} discovered)",
+        "count": ats_jobs,
+        "status": f"ok ({ats_ok}/{polled} polled, {len(ats_entries)} in registry, +{discovered_added} discovered)",
     }
 
     # 2. Poll public Radar feeds
@@ -1160,6 +1473,7 @@ def main() -> None:
         ("weworkremotely", fetch_wwr),
         ("workingnomads", fetch_workingnomads),
         ("arbeitnow", fetch_arbeitnow),
+        ("themuse", fetch_themuse),
         ("hackernews", fetch_hn_hiring),
     ):
         try:
@@ -1178,16 +1492,14 @@ def main() -> None:
         fresh_hits.extend(rem_jobs)
     health["remotive"] = {"count": len(rem_jobs), "status": rem_msg}
 
-    # 4. Throttled SerpApi Google Jobs
-    gj_ok, gj_jobs, gj_msg, gj_state = fetch_serpapi_google_jobs(prev_meta)
+    # 4. Google Jobs via SerpApi (no deprecated chips, paginated, auto-bootstraps)
+    gj_ok, gj_jobs, gj_msg, gj_state = fetch_serpapi_google_jobs(prev_meta, existing_gj_count)
     if gj_ok:
         ok_sources.add("google_jobs")
         fresh_hits.extend(gj_jobs)
     health["google_jobs"] = {"count": len(gj_jobs), "status": gj_msg}
 
-    # 5. Persistent merge (keep existing jobs!)
-    now_dt = utc_now()
-    now_iso = iso_now()
+    # 5. Persistent merge (never wipes existing jobs)
     merged: dict[str, dict[str, Any]] = dict(prev_by_id)
     seen_this_run: set[str] = set()
     new_jobs: list[dict[str, Any]] = []
@@ -1216,21 +1528,16 @@ def main() -> None:
             merged[jid] = j
             new_jobs.append(j)
 
-    # Mark missing jobs only if their source actually succeeded this run
     for jid, job in list(merged.items()):
         if jid in seen_this_run:
             continue
-        src = job.get("source") or ""
-        if src in ok_sources:
+        if (job.get("source") or "") in ok_sources:
             missed = int(job.get("missed_runs") or 0) + 1
             job["missed_runs"] = missed
             if missed >= 2:
                 job["active"] = False
         job.setdefault("active", True)
-        job.setdefault("first_seen", now_iso)
-        job.setdefault("last_seen", job["first_seen"])
 
-    # Compute is_new flag (< 3.5h since first_seen)
     final_list: list[dict[str, Any]] = []
     for job in merged.values():
         try:
@@ -1240,12 +1547,11 @@ def main() -> None:
             job["is_new"] = False
         final_list.append(job)
 
-    # Keep newest + active + high Launchpad roles first; prune only oldest inactive past 1500
     final_list.sort(
         key=lambda x: (
             bool(x.get("active", True)),
-            bool(x.get("is_new", False)),
             bool(x.get("india_or_remote", False)),
+            bool(x.get("is_new", False)),
             int(x.get("land_score", 0)),
             str(x.get("first_seen", "")),
         ),
@@ -1254,10 +1560,9 @@ def main() -> None:
     if len(final_list) > MAX_STORED_JOBS:
         final_list = final_list[:MAX_STORED_JOBS]
 
-    # 6. Discord alerts for genuinely new jobs
-    alert_batch = new_jobs[:NEW_ALERT_FIRST_RUN_CAP] if first_run else new_jobs
-    discord_status = send_discord_alerts(alert_batch, test_ping=args.test_discord)
-    health["discord"] = {"count": len(alert_batch), "status": discord_status}
+    # 6. Discord alerts (capped so a big bootstrap sync doesn't spam)
+    discord_status = send_discord_alerts(new_jobs, test_ping=args.test_discord)
+    health["discord"] = {"count": len(new_jobs), "status": discord_status}
 
     payload = {
         "updated_at": now_iso,
