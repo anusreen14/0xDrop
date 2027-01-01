@@ -1000,7 +1000,182 @@
       "company": "Posthog",
       "origin": "discovered",
       "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "mintlify",
+      "company": "Mintlify",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "clerk",
+      "company": "Clerk",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "snowflake",
+      "company": "Snowflake",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "ramp",
+      "company": "Ramp",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "column",
+      "company": "Column",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "moderntreasury",
+      "company": "Moderntreasury",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "n8n",
+      "company": "N8N",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "pylon",
+      "company": "Pylon",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "attio",
+      "company": "Attio",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "gamma",
+      "company": "Gamma",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "plain",
+      "company": "Plain",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "alan",
+      "company": "Alan",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "ghost",
+      "company": "Ghost",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "buffer",
+      "company": "Buffer",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "substack",
+      "company": "Substack",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "svetness",
+      "company": "Svetness Personal Training",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "geniussportssn",
+      "company": "Genius Sports Statistician Network",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "hrtechx",
+      "company": "HRtechX",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "xai",
+      "company": "SpaceXSI",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "tegnainc",
+      "company": "TEGNA Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "sentinellabs",
+      "company": "SentinelOne",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "retailinsights",
+      "company": "Retail Insights",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "sonyinteractiveentertainmentglobal",
+      "company": "PlayStation Global",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "altentechnologyusa",
+      "company": "ALTEN Technology USA",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "icapitalnetwork",
+      "company": "iCapital",
+      "origin": "discovered",
+      "added_at": "2027-01-01T23:37:04Z"
     }
   ],
-  "updated_at": "2027-01-01T17:24:38Z"
+  "updated_at": "2027-01-01T23:37:04Z"
 }
