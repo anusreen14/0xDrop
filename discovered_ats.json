@@ -825,7 +825,182 @@
       "company": "Fireworks",
       "origin": "discovered",
       "added_at": "2027-01-01T06:53:44Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "langchain",
+      "company": "Langchain",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "modal",
+      "company": "Modal",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "lovable",
+      "company": "Lovable",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "exa",
+      "company": "Exa",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "elevenlabs",
+      "company": "Elevenlabs",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "writer",
+      "company": "Writer",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "suno",
+      "company": "Suno",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "deepgram",
+      "company": "Deepgram",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "cartesia",
+      "company": "Cartesia",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "synthesia",
+      "company": "Synthesia",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "pika",
+      "company": "Pika",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "pinecone",
+      "company": "Pinecone",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "vapi",
+      "company": "Vapi",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "temporal",
+      "company": "Temporal",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "render",
+      "company": "Render",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "vanta",
+      "company": "Vanta",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "sentry",
+      "company": "Sentry",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "replit",
+      "company": "Replit",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "linear",
+      "company": "Linear",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "workos",
+      "company": "Workos",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "warp",
+      "company": "Warp",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "resend",
+      "company": "Resend",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "airbyte",
+      "company": "Airbyte",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "railway",
+      "company": "Railway",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
+    },
+    {
+      "ats": "ashby",
+      "slug": "posthog",
+      "company": "Posthog",
+      "origin": "discovered",
+      "added_at": "2027-01-01T17:24:38Z"
     }
   ],
-  "updated_at": "2027-01-01T06:53:44Z"
+  "updated_at": "2027-01-01T17:24:38Z"
 }
