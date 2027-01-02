@@ -1175,7 +1175,182 @@
       "company": "iCapital",
       "origin": "discovered",
       "added_at": "2027-01-01T23:37:04Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "diginnother",
+      "company": "DIG INN Chefs-In-Training",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "quberesearchandtechnologies",
+      "company": "Qube Research & Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "marksman",
+      "company": "Marksman Security LLC",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "voyagertechnologiesinc",
+      "company": "Voyager Technologies, Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "wellthy-care-network",
+      "company": "Wellthy Care Network",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "virginactivelimited",
+      "company": "Virgin Active & KAUAI",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "bluelinkwireless",
+      "company": "Blue Link Wireless an Authorized Retailer of AT&T",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "systemstechnologyresearch",
+      "company": "STR",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "datavant2",
+      "company": "Datavant",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "sonymusicentertainment",
+      "company": "Sony Music Global Job Board",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "valtech",
+      "company": "Valtech",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "betatechnologiesinc",
+      "company": "BETA Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "waldensecurity",
+      "company": "Walden Security",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "catonetworks",
+      "company": "Cato Networks",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "planetlabs",
+      "company": "Planet",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "chainguard",
+      "company": "Chainguard",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "advancedtechnologyservices",
+      "company": "Advanced Technology Services",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "nerostechnologies",
+      "company": "Neros Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "tsg",
+      "company": "Titan Security Group",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "vailclinicincdbavailhealthhospital",
+      "company": "Vail Health Hospital",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "wizinc",
+      "company": "Wiz, Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "thesocialhub",
+      "company": "The Social Hub",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "fairsteadescllc",
+      "company": "Fairstead ESC LLC",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "figureai",
+      "company": "Figure",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "freedomconsulting",
+      "company": "Freedom Technology Solutions Group",
+      "origin": "discovered",
+      "added_at": "2027-01-02T06:11:42Z"
     }
   ],
-  "updated_at": "2027-01-01T23:37:04Z"
+  "updated_at": "2027-01-02T06:11:42Z"
 }
