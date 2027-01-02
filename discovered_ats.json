@@ -1350,7 +1350,182 @@
       "company": "Freedom Technology Solutions Group",
       "origin": "discovered",
       "added_at": "2027-01-02T06:11:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "innodatainc",
+      "company": "Innodata Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "smxtech",
+      "company": "SMX",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "aviationinstituteofmaintenance",
+      "company": "Aviation Institute of Maintenance",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "keepersecurity",
+      "company": "Keeper Security",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "captiveaire",
+      "company": "CaptiveAire",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "northpointtechnology",
+      "company": "North Point Technology",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "twosixtechnologies",
+      "company": "Two Six Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "zoominfo",
+      "company": "ZoomInfo Technologies LLC",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "abnormalsecurity",
+      "company": "Abnormal",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "aircallioinc",
+      "company": "Aircall.io, Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "c3iot",
+      "company": "C3 AI",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "zone5technologies",
+      "company": "Zone 5 Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "onetrust",
+      "company": "OneTrust",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "clutch",
+      "company": "Clutch Technologies Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cranialtechnologies",
+      "company": "Cranial Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "marketechinternationalcorporationusa",
+      "company": "Marketech International Corporation USA",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "pingidentity",
+      "company": "Ping Identity",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "thtbc",
+      "company": "Tlingit Haida Tribal Business Corporation",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cloudbedsthirdpartyboard",
+      "company": "Third-Party Job Posts",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "peregrinetechnologies",
+      "company": "Peregrine Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "firmus",
+      "company": "Firmus Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "guidepointsecurity",
+      "company": "GuidePoint Security",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "legendcareers",
+      "company": "Legend Biotech US",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "kairospower",
+      "company": "Kairos Power",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "decathlontechnology",
+      "company": "Decathlon Digital FR",
+      "origin": "discovered",
+      "added_at": "2027-01-02T13:43:07Z"
     }
   ],
-  "updated_at": "2027-01-02T06:11:42Z"
+  "updated_at": "2027-01-02T13:43:07Z"
 }
