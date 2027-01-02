@@ -1525,7 +1525,182 @@
       "company": "Decathlon Digital FR",
       "origin": "discovered",
       "added_at": "2027-01-02T13:43:07Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "airtrunk",
+      "company": "AirTrunk",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "gatikaiinc",
+      "company": "Gatik AI",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "neweratech",
+      "company": "New Era Technology",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "stokespacetechnologies",
+      "company": "Stoke Space",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "hydritechemicalco",
+      "company": "Hydrite",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "bespoketechnologies",
+      "company": "Bespoke Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "aspenviewtech",
+      "company": "Aspenview Technology Partners",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "markspainrealestate",
+      "company": "Mark Spain Real Estate",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cognite",
+      "company": "Cognite - AI for Industry",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "siei",
+      "company": "Sony Interactive Entertainment Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "skildai-careers",
+      "company": "Skild AI",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "vailexa",
+      "company": "Vailexa",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "morrisonmaierle",
+      "company": "Morrison-Maierle",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "fairlife",
+      "company": "fairlife",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "perryellisinternationalretail",
+      "company": "Perry Ellis International - Retail",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "msgentertainmentholdingsllc",
+      "company": "MSG Entertainment Holdings, LLC",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "cpisecurity",
+      "company": "CPI Security",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "eplusinc",
+      "company": "ePlus Technology, inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "greenpointtechnologies",
+      "company": "Greenpoint Technologies",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "evgspecialtynetwork",
+      "company": "EVG Specialty Network",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "lightningai",
+      "company": "Lightning AI",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "phdata",
+      "company": "phData",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "phynetdermatology",
+      "company": "PhyNet Dermatology LLC (External)",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "rewardsnetwork",
+      "company": "Rewards Network",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
+    },
+    {
+      "ats": "greenhouse",
+      "slug": "transformationalhealthnetworkinc",
+      "company": "Transformational Health Network, Inc.",
+      "origin": "discovered",
+      "added_at": "2027-01-02T19:59:42Z"
     }
   ],
-  "updated_at": "2027-01-02T13:43:07Z"
+  "updated_at": "2027-01-02T19:59:42Z"
 }
